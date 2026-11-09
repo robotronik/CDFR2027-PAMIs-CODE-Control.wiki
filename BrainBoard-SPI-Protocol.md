@@ -10,6 +10,12 @@ The PAMI drives the handshake pin **high** when it has armed a transfer with a f
 and **low** as soon as that transfer completes. The Brain must only start a transaction while the
 pin is high.
 
+## Silence timeout
+
+If the handshake pin stays high for more than **500 ms** without a complete frame from the Brain,
+the PAMI stops its motors. A Brain with nothing to send should still clock a `Nop` at least every
+500 ms.
+
 ## Command frame (Brain -> PAMI)
 
 | Byte  | Field  | Notes                                  |

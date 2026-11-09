@@ -1,3 +1,30 @@
-Welcome to the CDFR2027-PAMIs-CODE-Control wiki!
+# PAMI control firmware
 
-- [[BrainBoard SPI Protocol|BrainBoard-SPI-Protocol]]: wire format between the BrainBoard and the PAMI
+Firmware for the control board of Robotronik's PAMI robots (Coupe de France de Robotique 2027).
+The board is an ESP32-S3 running Rust `no_std` on esp-hal 1.2 and the Embassy async executor.
+
+The board does the low-level work. It drives the 3-wheel holonomic drivetrain, reads the OTOS odometry sensor,
+moves 4 servos and watches the battery. It doesn't plan anything: the **BrainBoard** sends it commands over SPI
+(go to a pose, stop, set a servo) and gets the robot's position back in every reply.
+
+```
+ BrainBoard ──SPI──► ESP32-S3 control board ──► 3 DC motors (DRV8871)
+ (strategy)  ◄──────  (this firmware)        ──► 4 RC servos
+                              ▲               ◄── OTOS odometry (I2C)
+                              └────────────────── battery voltage (ADC)
+```
+
+## Pages
+
+| Page | What's in it |
+|------|--------------|
+| [[Getting Started\|Getting-Started]] | Toolchain, build, flash, logs |
+| [[Architecture]] | Cores, tasks, channels, boot sequence, source layout |
+| [[Hardware]] | Pin map and which task owns which peripheral |
+| [[BrainBoard SPI Protocol\|BrainBoard-SPI-Protocol]] | Wire format between the Brain and the PAMI |
+| [[Motion Control\|Motion-Control]] | Motor loop, OTOS driver, units and frames, what Stop does |
+| [[Servos, Battery and IO\|Servos-Battery-and-IO]] | Servo PWM, battery monitor, LED, button |
+| [[Safety]] | What happens when the Brain goes silent, the sensor drops out, or the firmware panics |
+| [[Testing]] | On-board test suites, CI |
+| [[Contributing]] | Code conventions, adding a command or a task |
+| [[Status and Roadmap\|Status-and-Roadmap]] | What works, what's a stub, what needs calibration |

@@ -1,0 +1,85 @@
+# Architecture
+
+## Two cores, five tasks
+
+The ESP32-S3 has two cores, and each one runs its own Embassy executor.
+
+| Core | Task | Job | Rate |
+|------|------|-----|------|
+| 1 | `MotorControlTask` | Reads the OTOS, runs the control law, drives the 3 motors | 50 Hz (20 ms tick) |
+| 0 | `BrainCommTask` | SPI slave to the BrainBoard, routes requests, sends replies | one frame per Brain transaction |
+| 0 | `ServoControlTask` | Sets the 4 servo PWM outputs | on command |
+| 0 | `BatteryTask` | Measures the battery, publishes a low flag | 1 Hz |
+| 0 | `LedTask` | Heartbeat LED | toggles every 500 ms |
+| 0 | `ButtonTask` | Logs boot-button presses (match start later) | on press |
+
+Core 1 is kept for the motor loop alone, so SPI traffic or logging can't make the control loop late.
+It has its own 8 KB stack (`STACK_CORE_1` in `main.rs`).
+
+## Tasks own their hardware
+
+Every task gets its pins and peripherals moved in when it's spawned. Nothing else can touch them, which
+the borrow checker enforces. There are no global mutable variables. Tasks talk only through
+`embassy_sync` channels, which are declared as statics in `main.rs` and passed in as endpoints:
+
+```
+                    MOTION_COMMANDS (Channel, 4)            
+   BrainComm ─────────────────────────────────────────► MotorControl
+   (Core 0)  ◄───────────────────────────────────────── (Core 1)
+                    ROBOT_POS (Watch, latest pose)          
+       │  ▲
+       │  └─────── BATTERY_LOW (Watch, bool) ◄──────── Battery
+       ▼
+   SERVO_COMMANDS (Channel, 4) ──────────────────────► ServoControl
+```
+
+- A **Channel** is a queue: every command is delivered once, in order. It has a fixed depth (4). If it's full,
+  BrainComm drops the command and replies `QueueFull`.
+- A **Watch** holds only the latest value. BrainComm reads the newest pose or battery flag without waiting,
+  and an empty Watch means "no value yet". The "odometry not ready" flag in the SPI reply comes from that.
+- Anything that crosses cores uses `CriticalSectionRawMutex`.
+
+Each task module defines its own inbox: the command enum, a depth constant, and the `Channel`/`Sender`/`Receiver`
+type aliases (`motor_control/motor_commands.rs`, `servo_control/servo_commands.rs`).
+
+## Boot sequence (`src/main.rs`)
+
+1. Start the logger, then `Board::init()`: clocks at max, the Embassy time driver on TIMG0, every pin set to a
+   safe level (motor and servo pins low).
+2. Start core 1. The OTOS driver is created **inside** the core-1 closure, because async esp-hal drivers bind their
+   interrupt to the core that creates them. MotorControl is then spawned there.
+3. Spawn the core-0 tasks: LED, button, battery, servos, BrainComm.
+4. MotorControl calibrates the OTOS IMU (about 0.6 s, robot must stay still), zeroes the pose, then starts its 20 ms loop.
+   Until its first OTOS read, BrainComm flags "odometry not ready".
+
+After a panic the chip restarts itself and step 4 skips the calibration, so the pose survives (see [[Safety]]).
+
+## Request path, end to end
+
+1. BrainComm arms a 16-byte SPI DMA transfer with its reply and raises the handshake pin.
+2. The Brain clocks 16 bytes. The PAMI receives the command and sends the reply at the same time.
+3. `handle()` checks the frame (magic, CRC, opcode, arguments), then `try_send`s it to the owning task.
+4. The status (`Ack`, `QueueFull`, or the decode error) goes into the **next** reply. SPI is full-duplex, so
+   the current reply was already loaded before the command arrived.
+5. MotorControl takes every waiting command at its next tick (the last one wins), and ServoControl applies its
+   command right away.
+
+## Source layout
+
+Modules use the `foo.rs` + `foo/` layout: the root file declares private submodules and re-exports the public API.
+
+```
+src/
+├── main.rs            entry point: statics, core 1 start, task spawns, panic handler
+├── lib.rs             makes the modules importable from tests/
+├── board.rs           pin map and peripheral ownership (the single source of truth)
+├── math_utils.rs      wrap_angle
+├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
+├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs
+├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
+└── utility/           battery.rs, button.rs, led.rs
+tests/                 on-board test suites, one file per suite
+```
+
+The maths and the protocol (angle wrapping, CRC, frame decoding, duty computation, OTOS decoding, battery
+hysteresis) are kept free of HAL types, so they could also be tested on a PC.

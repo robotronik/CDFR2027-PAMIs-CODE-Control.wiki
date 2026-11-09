@@ -1,0 +1,52 @@
+# Testing
+
+Tests run **on the board** with [embedded-test](https://github.com/probe-rs/embedded-test), and probe-rs collects the results over
+USB (RTT). QEMU and the Espressif emulator don't handle the Embassy timers, so there's no emulator option.
+
+## Running
+
+Board on USB, `source ~/export-esp.sh`, then:
+
+```sh
+cargo hil                                           # every suite
+cargo hil --test math --test protocol --test board  # everything that doesn't need the OTOS
+cargo hil --test protocol                           # one suite
+```
+
+`cargo hil` is an alias in `.cargo/config.toml` that swaps the espflash runner for `probe-rs run`.
+It stops at the first suite that fails, so without the OTOS plugged in, use the second line.
+
+Every test runs in a fresh boot of the board, so statics (channels) start empty in each test.
+
+## Suites
+
+| Suite | File | Needs | Covers |
+|-------|------|-------|--------|
+| math | `tests/math.rs` | board | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, `servo_duty`, battery hysteresis |
+| protocol | `tests/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
+| board | `tests/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
+| otos | `tests/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
+
+Each test has a one-line comment above it saying what it checks and what result it expects.
+
+## Adding a suite
+
+1. Create `tests/<name>.rs`, starting from an existing suite (`#[embedded_test::tests]` module, `#[init]` that sets up RTT logging).
+2. Add it to `Cargo.toml`:
+   ```toml
+   [[test]]
+   name = "<name>"
+   harness = false
+   ```
+3. Tests import from the library crate (`pami_control::...`), which is why the firmware is split into `lib.rs` + `main.rs`.
+
+## Not covered by tests
+
+The 500 ms watchdog, the warm restart (embedded-test can't follow a reboot, so it was checked by hand once on the
+serial monitor), the battery mV conversion, and the motor loop itself (the control law is still a stub).
+
+## CI
+
+`.github/workflows/rust_ci.yml` runs on every push to `master` and on every PR. There's no board in CI, so it only
+**compiles**: `cargo build --release`, `cargo test --no-run`, and
+`cargo clippy --lib --bins --tests -- -D warnings`. Any clippy warning fails the build.

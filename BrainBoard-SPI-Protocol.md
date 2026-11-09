@@ -38,7 +38,7 @@ the PAMI stops its motors. A Brain with nothing to send should still clock a `No
 | Byte  | Field  | Notes                                                       |
 |-------|--------|-------------------------------------------------------------|
 | 0     | magic  | `0xA5`                                                      |
-| 1     | status | result of the **previous** command, see below               |
+| 1     | status | bits 0-6: result of the **previous** command, bit 7: battery low |
 | 2     | seq    | seq byte of the previous command                            |
 | 3..15 | pos    | `x: f32`, `y: f32`, `theta: f32`: latest odometry (mm, rad) |
 | 15    | crc    | CRC-8 of bytes 0..15                                        |
@@ -55,6 +55,10 @@ boot has status `Ack` and seq `0`.
 | `0x03` | `UnknownOpcode` | opcode not in the table                         |
 | `0x04` | `BadArgument`   | non-finite float, or servo angle > 180          |
 | `0x05` | `QueueFull`     | target task's inbox full, command dropped       |
+
+Bit 7 (`0x80`) of the status byte is set while the battery is below 7.0 V (2S LiPo at 3.5 V per
+cell). It clears once the battery is back above 7.2 V. Mask it off (`status & 0x7F`) before
+reading the status code.
 
 ## CRC
 

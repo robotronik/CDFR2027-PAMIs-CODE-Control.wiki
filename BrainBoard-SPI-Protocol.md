@@ -12,8 +12,8 @@ pin is high.
 
 ## Silence timeout
 
-If the handshake pin stays high for more than **500 ms** without a complete frame from the Brain,
-the PAMI handles it like a `Stop`: it brakes, then holds its position. A Brain with nothing to send should still clock a `Nop` at least every
+If the handshake pin stays high for more than **500 ms** without a valid frame (good magic and CRC) from the Brain,
+the PAMI handles it like a `Stop`: it brakes, then holds its position. Frames with a bad magic or CRC do not reset this timer. A Brain with nothing to send should still clock a `Nop` at least every
 500 ms.
 
 ## Command frame (Brain -> PAMI)

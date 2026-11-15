@@ -18,14 +18,14 @@ and the code disagree, the code wins, so fix this page.
 | Battery | BATTERY_LEVEL | 1 | ADC1_CH0, 30k/10k divider (Vbat / 4) | Battery |
 | Status LED | STATUS_LED | 16 | GPIO, active high | Led |
 | Boot button | SW_BOOT1 | 0 | GPIO, active low, internal pull-up | Button |
-| Debug UART (connector UART1) | TX / RX | 43 / 44 | UART0 | not used yet |
+| Debug UART (connector UART1) | TX / RX | 43 / 44 | UART0 | not used, not claimed in `board.rs` |
 
 Logs and flashing go through the ESP32-S3's built-in USB port, not through UART0.
 
 ## Notes per subsystem
 
 - **Motors**: DRV8871 H-bridges driven sign-magnitude. Forward is PWM on IN1 with IN2 low, backward is PWM on IN2
-  with IN1 low, and both low lets the motor coast. 20 kHz PWM, period 1000 counts, all three motors on the
+  with IN1 low, both low lets the motor coast, both high brakes. 20 kHz PWM, period 1000 counts, all three motors on the
   same MCPWM timer so they switch in phase.
 - **Brain link**: SPI mode 0, the PAMI is the slave. CS has the internal **pull-up** turned on, so an unplugged cable reads
   as idle instead of noise. The handshake pin is a PAMI output (see [[BrainBoard SPI Protocol|BrainBoard-SPI-Protocol]]).

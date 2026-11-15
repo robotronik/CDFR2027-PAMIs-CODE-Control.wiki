@@ -14,7 +14,7 @@ As of November 2026.
 - **Motor control law**: `calculate_motor_commands` returns zeros, so the robot doesn't move yet. It needs the wheel
   geometry (wheel radius, angle of each wheel and its distance from the center) and then gain tuning.
 - **Match start**: the boot button only logs presses.
-- **UART0**: the pins are reserved but nothing uses them.
+- **UART0**: wired on the board, not claimed in code.
 
 ## Needs calibration on the real robot
 

@@ -25,7 +25,9 @@ Every 20 ms:
 | `TargetPos { x, y, theta }` | Drive to this pose (world frame, mm and rad) |
 | `Stop` | **Brake, then hold** the pose the robot was at when the Stop was handled. The robot doesn't coast: once the control law exists, it actively resists being pushed. |
 
-Stop is sent by the Brain (opcode `0x01`) or by BrainComm itself when the Brain goes silent for 500 ms (see [[Safety]]).
+Stop is sent by the Brain (opcode `0x01`) or by BrainComm itself after 500 ms without a valid frame (see [[Safety]]).
+At boot a Stop is already pending, so the robot holds the pose of its first OTOS read. After a panic restart that pose
+is kept from before the crash, and the robot doesn't drive back to (0, 0, 0).
 
 ## Units and frames
 
@@ -46,7 +48,8 @@ Written against the sensor firmware's `Firmware/SFE/Inc/registers.h`.
 | `0x07` reset | `0x01` zeroes the tracked pose |
 | `0x20`-`0x2B` | x, y, h, vx, vy, vh as six `i16` LE, read in one burst (the sensor latches a coherent snapshot) |
 
-Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose()` turns the 12 raw bytes into a `RobotPos`.
+Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose()` turns the 12 raw bytes into a `RobotPos`. `read_pos()` gives up after 5 ms (`Error::Timeout`), because
+esp-hal's default I2C config never times out. The I2C calls in `init()` have no timeout.
 
 `init()` on a **cold boot**: wait for the product ID, calibrate the IMU, wait up to 2 s for the countdown, then reset tracking.
 The robot must stay still during this. If the IMU never finishes (the sensor's firmware gives up when it gets no IMU data), it logs a warning and

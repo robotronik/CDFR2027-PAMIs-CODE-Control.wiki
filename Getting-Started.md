@@ -44,7 +44,7 @@ INFO - Board config done
 ```
 
 After that you'll see `OTOS: not responding` warnings every 500 ms if the sensor isn't plugged in. You'll also see
-`Brain silent for 500 ms` if no BrainBoard is connected. Both are expected on a bare board.
+`no valid frame for 500 ms` if no BrainBoard is connected. Both are expected on a bare board.
 
 ## Logs
 

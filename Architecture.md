@@ -73,9 +73,8 @@ src/
 ├── main.rs            entry point: statics, core 1 start, task spawns, panic handler
 ├── lib.rs             makes the modules importable from tests/
 ├── board.rs           pin map and peripheral ownership (the single source of truth)
-├── math_utils.rs      wrap_angle
 ├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
-├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs
+├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, wrap_angle)
 ├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
 └── utility/           battery.rs, button.rs, led.rs
 tests/                 on-board test suites, one file per suite

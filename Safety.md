@@ -43,7 +43,7 @@ Limits:
   and the OTOS reset will be skipped.
 - There's no reboot-loop counter. A panic on every boot keeps rebooting with the motors off, which is safe but
   useless. The Brain sees the restarted flag every time.
-- A probe-rs reset most likely also reads as `CoreSw`, so it counts as a panic restart and the OTOS pose is kept.
+- A probe-rs reset also reads as `CoreSw`, so it counts as a panic restart and the OTOS pose is kept.
   Power-cycle the board for a clean boot.
 - A hardware reset (watchdog, brown-out) is a cold boot: the OTOS is recalibrated and the pose is zeroed.
 - The OTOS keeping its pose across a restart hasn't been checked with the sensor plugged in yet.

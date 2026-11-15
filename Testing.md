@@ -17,7 +17,7 @@ cargo hil --test protocol                           # one suite
 It stops at the first suite that fails, so without the OTOS plugged in, use the second line.
 
 Every test runs in a fresh boot of the board, so statics (channels) start empty in each test.
-The probe-rs reset most likely reads as a panic restart (`CoreSw`), so `otos_init_then_read_near_origin` skips the
+The probe-rs reset reads as a panic restart (`CoreSw`), so `otos_init_then_read_near_origin` skips the
 OTOS reset and can fail if the sensor moved: power-cycle first.
 
 ## Suites

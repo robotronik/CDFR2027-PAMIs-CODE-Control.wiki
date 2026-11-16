@@ -24,7 +24,7 @@ OTOS reset and can fail if the sensor moved: power-cycle first.
 
 | Suite | File | Needs | Covers |
 |-------|------|-------|--------|
-| math | `tests/math.rs` | board | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, `servo_duty`, battery hysteresis |
+| math | `tests/math.rs` | board | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, `servo_duty`, battery hysteresis, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
 | protocol | `tests/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
 | board | `tests/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
 | otos | `tests/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
@@ -45,7 +45,7 @@ Each test has a one-line comment above it saying what it checks and what result 
 ## Not covered by tests
 
 The 500 ms watchdog, the warm restart (embedded-test can't follow a reboot, so it was checked by hand once on the
-serial monitor), the battery mV conversion, and the motor loop itself (the control law is still a stub).
+serial monitor), the battery mV conversion, and the motor loop itself (the control law maths is tested, the task around it isn't).
 
 ## CI
 

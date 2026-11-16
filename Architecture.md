@@ -74,7 +74,7 @@ src/
 ├── lib.rs             makes the modules importable from tests/
 ├── board.rs           pin map and peripheral ownership (the single source of truth)
 ├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
-├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, wrap_angle)
+├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, RobotVel, wrap_angle)
 ├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
 └── utility/           battery.rs, button.rs, led.rs
 tests/                 on-board test suites, one file per suite

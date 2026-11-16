@@ -23,5 +23,5 @@ All on core 0.
 ## LED and button
 
 - `LedTask`: the status LED (GPIO16) toggles every 500 ms. If it stops blinking, core 0 is stuck.
-- `ButtonTask`: logs each press of the boot button (GPIO0) once: 50 ms debounce on press, then it waits for release plus 50 ms. It's meant to become the match start
+- `ButtonTask`: logs each press of the boot button (GPIO0) once: 50 ms debounce on press, then it waits for release plus 50 ms. It does nothing else for now. It's meant to become the match start
   or a mode switch.

@@ -9,15 +9,20 @@ As of November 2026.
 - Motor PWM output, panic motor stop, warm restart after a panic.
 - Servo PWM output, battery monitor.
 
+## Written, not run on the board yet
+
+- **Motor control law**: PID per axis plus projection onto the 3 omni wheels (see [[Motion Control|Motion-Control]]).
+  Its tests in `tests/math.rs` compile but haven't been run with `cargo hil` yet.
+
 ## Stub or missing
 
-- **Motor control law**: `calculate_motor_commands` returns zeros, so the robot doesn't move yet. It needs the wheel
-  geometry (wheel radius, angle of each wheel and its distance from the center) and then gain tuning.
 - **Match start**: the boot button only logs presses.
 - **UART0**: wired on the board, not claimed in code.
 
 ## Needs calibration on the real robot
 
+- Control law: `WHEEL_DISTANCE` (center to wheel, currently a 1 mm placeholder), motor order and spin sign in
+  `WHEEL_ANGLES`, then the gains `KP` / `KI` / `KD` and `INTEGRAL_LIMIT`.
 - OTOS linear and angular scale (registers `0x04` / `0x05`), and the mounting offset if the sensor isn't centered.
 - Servo pulse range per servo model (`PULSE_MIN_US` / `PULSE_MAX_US`, currently 500-2500 µs).
 - Battery reading against a multimeter (divider tolerance).

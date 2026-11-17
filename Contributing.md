@@ -31,7 +31,7 @@
    (out-of-range values return `BadArgument`).
 2. `brain_comm/communication.rs`: route it in `handle` with `try_send` to the owning task's inbox.
 3. Owning task: add the command to its inbox enum and handle it.
-4. `tests/protocol.rs`: a decode test (valid and invalid arguments) and a `handle` routing test.
+4. `tests/hil/protocol.rs`: a decode test (valid and invalid arguments) and a `handle` routing test.
 5. Wiki: add the opcode to [[BrainBoard SPI Protocol|BrainBoard-SPI-Protocol]] so the Brain team can implement it.
 
 ## Adding a task

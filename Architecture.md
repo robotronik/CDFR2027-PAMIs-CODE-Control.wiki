@@ -74,11 +74,13 @@ src/
 ├── lib.rs             makes the modules importable from tests/
 ├── board.rs           pin map and peripheral ownership (the single source of truth)
 ├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
-├── motor_control/     motors.rs (task) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, RobotVel, wrap_angle)
+├── motor_control/     motors.rs (task) + control_law.rs (PID, pure) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, RobotVel, wrap_angle)
 ├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
 └── utility/           battery.rs, button.rs, led.rs
-tests/                 on-board test suites, one file per suite
+tests/hil/             on-board test suites, one file per suite
+tests/host/            HAL-free maths tests, run on the PC
+sim/                   control-law simulator (see [[Simulator]])
 ```
 
 The maths and the protocol (angle wrapping, CRC, frame decoding, duty computation, OTOS decoding, battery
-hysteresis) are kept free of HAL types, so they could also be tested on a PC.
+hysteresis) are kept free of HAL types. The motor maths is tested on the PC in `tests/host/`.

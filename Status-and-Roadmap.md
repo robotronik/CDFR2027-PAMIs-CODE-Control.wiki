@@ -12,7 +12,7 @@ As of November 2026.
 ## Written, not run on the board yet
 
 - **Motor control law**: PID per axis plus projection onto the 3 omni wheels (see [[Motion Control|Motion-Control]]).
-  Its tests in `tests/math.rs` compile but haven't been run with `cargo hil` yet.
+  Its tests run on the PC (`tests/host/`), and the [[Simulator]] runs it against a motor model.
 
 ## Stub or missing
 
@@ -21,8 +21,9 @@ As of November 2026.
 
 ## Needs calibration on the real robot
 
-- Control law: `WHEEL_DISTANCE` (center to wheel, currently a 1 mm placeholder), motor order and spin sign in
-  `WHEEL_ANGLES`, then the gains `KP` / `KI` / `KD` and `INTEGRAL_LIMIT`.
+- Control law: `wheel_distance` (center to wheel, currently a 1 mm placeholder), motor order and spin sign in
+  `WHEEL_ANGLES`, then the gains `kp` / `ki` / `kd` and `integral_limit` in `ControlParams::DEFAULT`. Measure the
+  motors (max speed, time constant, deadband) to make the [[Simulator]] match the robot.
 - OTOS linear and angular scale (registers `0x04` / `0x05`), and the mounting offset if the sensor isn't centered.
 - Servo pulse range per servo model (`PULSE_MIN_US` / `PULSE_MAX_US`, currently 500-2500 µs).
 - Battery reading against a multimeter (divider tolerance).

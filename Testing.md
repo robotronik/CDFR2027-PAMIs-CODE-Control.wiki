@@ -1,7 +1,16 @@
 # Testing
 
-Tests run **on the board** with [embedded-test](https://github.com/probe-rs/embedded-test), and probe-rs collects the results over
-USB (RTT). QEMU and the Espressif emulator don't handle the Embassy timers, so there's no emulator option.
+Tests that touch the HAL run **on the board** with [embedded-test](https://github.com/probe-rs/embedded-test)
+(`tests/hil/`), and probe-rs collects the results over USB (RTT). QEMU and the Espressif emulator don't handle the
+Embassy timers, so there's no emulator option.
+
+The HAL-free maths (`wrap_angle`, `RobotPos` subtraction, `motor_duty`, the control law) runs **on the PC** in
+`tests/host/`, a small stable-Rust crate that includes the firmware files with `#[path]`:
+
+```sh
+cd tests/host
+cargo test
+```
 
 ## Running
 
@@ -24,20 +33,22 @@ OTOS reset and can fail if the sensor moved: power-cycle first.
 
 | Suite | File | Needs | Covers |
 |-------|------|-------|--------|
-| math | `tests/math.rs` | board | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, `servo_duty`, battery hysteresis, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
-| protocol | `tests/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
-| board | `tests/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
-| otos | `tests/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
+| host | `tests/host/src/lib.rs` | PC | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
+| math | `tests/hil/math.rs` | board | `servo_duty`, battery hysteresis |
+| protocol | `tests/hil/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
+| board | `tests/hil/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
+| otos | `tests/hil/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
 
 Each test has a one-line comment above it saying what it checks and what result it expects.
 
 ## Adding a suite
 
-1. Create `tests/<name>.rs`, starting from an existing suite (`#[embedded_test::tests]` module, `#[init]` that sets up RTT logging).
+1. Create `tests/hil/<name>.rs`, starting from an existing suite (`#[embedded_test::tests]` module, `#[init]` that sets up RTT logging).
 2. Add it to `Cargo.toml`:
    ```toml
    [[test]]
    name = "<name>"
+   path = "tests/hil/<name>.rs"
    harness = false
    ```
 3. Tests import from the library crate (`pami_control::...`), which is why the firmware is split into `lib.rs` + `main.rs`.
@@ -49,6 +60,7 @@ serial monitor), the battery mV conversion, and the motor loop itself (the contr
 
 ## CI
 
-`.github/workflows/rust_ci.yml` runs on every push to `master` and on every PR. There's no board in CI, so it only
-**compiles**: `cargo build --release`, `cargo test --no-run`, and
-`cargo clippy --lib --bins --tests -- -D warnings`. Any clippy warning fails the build.
+`.github/workflows/rust_ci.yml` runs on every push to `master` and on every PR. There's no board in CI, so the on-board
+suites are only **compiled**: `cargo build --release`, `cargo test --no-run`, and
+`cargo clippy --lib --bins --tests -- -D warnings`. Any clippy warning fails the build. The host tests do run
+(`cd tests/host && cargo test`).

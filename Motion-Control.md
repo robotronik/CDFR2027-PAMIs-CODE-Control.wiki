@@ -40,12 +40,13 @@ is kept from before the crash, and the robot doesn't drive back to (0, 0, 0).
 
 ## Control law
 
-`ControlLoop` (`src/motor_control/motors.rs`) holds the PID state (the integral of the error) and its constants.
+`ControlLoop` (`src/motor_control/control_law.rs`, HAL-free) holds the PID state (the integral of the error) and its
+`ControlParams` (gains, integral limit, wheel distance). Try values in the [[Simulator]] first.
 
-1. **One PID per world axis** (x, y, theta). Theta is multiplied by `WHEEL_DISTANCE` so it is in mm of wheel travel,
+1. **One PID per world axis** (x, y, theta). Theta is multiplied by `wheel_distance` so it is in mm of wheel travel,
    like x and y, and one set of gains fits all three axes.
    - P: the pose error `target - current`.
-   - I: the error summed over time, clamped to ±`INTEGRAL_LIMIT` (anti-windup). It is reset on every new target and on Stop.
+   - I: the error summed over time, clamped to ±`integral_limit` (anti-windup). It is reset on every new target and on Stop.
    - D: `-velocity` from the OTOS. Targets don't move, so the error changes at minus the robot's speed. Using the sensor
      velocity means there is no jump when a new target arrives.
 2. **Project onto the wheels.** Wheel i sits at `WHEEL_ANGLES[i]` (0°, 120°, 240°) in the robot frame and pushes along
@@ -56,9 +57,9 @@ is kept from before the crash, and the robot doesn't drive back to (0, 0, 0).
 
 | Constant | Value | Status |
 |----------|-------|--------|
-| `KP`, `KI`, `KD` | 1.0, 0.1, 0.1 (duty per mm, per mm.s, per mm/s) | placeholders, tune on the robot |
-| `INTEGRAL_LIMIT` | 100 mm.s | placeholder |
-| `WHEEL_DISTANCE` | 1.0 mm | placeholder, measure center to wheel contact. With 1 mm the robot barely turns |
+| `kp`, `ki`, `kd` (`ControlParams::DEFAULT`) | 1.0, 0.1, 0.1 (duty per mm, per mm.s, per mm/s) | placeholders, tune on the robot |
+| `integral_limit` | 100 mm.s | placeholder |
+| `wheel_distance` | 1.0 mm | placeholder, measure center to wheel contact. With 1 mm the robot barely turns |
 | `WHEEL_ANGLES` | 0, 2π/3, 4π/3 | check motor order and spin sign on the robot |
 
 ## OTOS driver (`src/motor_control/otos.rs`)

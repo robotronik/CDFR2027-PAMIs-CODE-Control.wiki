@@ -25,6 +25,7 @@ moves 4 servos and watches the battery. It doesn't plan anything: the **BrainBoa
 | [[Motion Control\|Motion-Control]] | Motor loop, OTOS driver, units and frames, what Stop does |
 | [[Servos, Battery and IO\|Servos-Battery-and-IO]] | Servo PWM, battery monitor, LED, button |
 | [[Safety]] | What happens when the Brain goes silent, the sensor drops out, or the firmware panics |
-| [[Testing]] | On-board test suites, CI |
+| [[Testing]] | On-board and host test suites, CI |
+| [[Simulator]] | Desktop app to tune the control law against a motor model |
 | [[Contributing]] | Code conventions, adding a command or a task |
 | [[Status and Roadmap\|Status-and-Roadmap]] | What works, what's a stub, what needs calibration |

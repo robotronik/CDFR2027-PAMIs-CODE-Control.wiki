@@ -27,7 +27,7 @@ A panic is a Rust crash: an `unwrap` on an error, an out-of-bounds index, an exp
 
 1. **`Board::stop_motors_after_panic()`**: takes GPIO4-9 back from MCPWM and drives them low, so the H-bridges coast.
    The other core may still be running the motor loop, but it only writes MCPWM registers, which no longer reach
-   the pins. This is checked on the board by `tests/board.rs`.
+   the pins. This is checked on the board by `tests/hil/board.rs`.
 2. **Log the panic message** over serial.
 3. **`software_reset()`**: a warm restart of both cores.
 

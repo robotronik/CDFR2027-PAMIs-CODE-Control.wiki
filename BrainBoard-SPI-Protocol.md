@@ -32,6 +32,7 @@ the PAMI handles it like a `Stop`: it brakes, then holds its position. Frames wi
 | `0x01` | `Stop`      | ignored. Brake, then hold the current position.            |
 | `0x02` | `TargetPos` | `x: f32` (3..7), `y: f32` (7..11), `theta: f32` (11..15)   |
 | `0x03` | `SetServo`  | `id: u8` (3), `angle_deg: u8` (4, 0..=180), rest ignored   |
+| `0x04`..`0x07` | OTA | see [Firmware update (OTA)](#firmware-update-ota)   |
 
 ## Reply frame (PAMI -> Brain)
 
@@ -53,7 +54,7 @@ boot has status `Ack` and seq `0`.
 | `0x01` | `BadMagic`      | byte 0 was not `0xA5`                           |
 | `0x02` | `BadCrc`        | CRC mismatch                                    |
 | `0x03` | `UnknownOpcode` | opcode not in the table                         |
-| `0x04` | `BadArgument`   | non-finite float, servo id > 3, or angle > 180  |
+| `0x04` | `BadArgument`   | non-finite float, servo id > 3, angle > 180, or a refused OTA step (see below) |
 | `0x05` | `QueueFull`     | target task's inbox full, command dropped       |
 
 ### Status flags
@@ -62,9 +63,41 @@ Mask the flags off (`status & 0x1F`) before reading the status code.
 
 | Bit | Mask   | Flag               | Meaning                                                                 |
 |-----|--------|--------------------|-------------------------------------------------------------------------|
-| 5   | `0x20` | restarted          | the PAMI rebooted after a crash. Set until the first frame with a valid magic and CRC. Resend the current target. |
+| 5   | `0x20` | restarted          | the PAMI rebooted after a crash, an OTA update or a rollback. Set until the first frame with a valid magic and CRC. Resend the current target. |
 | 6   | `0x40` | odometry not ready | the OTOS hasn't produced a position yet, `pos` is 0. Nothing moves, and motion commands get `QueueFull` once 4 are waiting. |
 | 7   | `0x80` | battery low        | battery below 7.0 V (2S LiPo at 3.5 V per cell). Clears above 7.2 V.    |
 
 After a crash the PAMI cuts its motors and reboots (no OTOS calibration, so it is quick). The OTOS keeps tracking
 during the reboot, so the position stays valid. The seq in the first reply goes back to 0.
+
+## Firmware update (OTA)
+
+The Brain pushes a new Control image (ESP-IDF app image, size a multiple of 8, at most the 1 MB slot) into the
+Control's inactive OTA slot, 8 bytes per frame. All values are little-endian `u32`; the CRC is CRC-32/ISO-HDLC
+(zlib's `crc32`) over the whole image.
+
+| Opcode | Name         | Data                                  |
+|--------|--------------|---------------------------------------|
+| `0x04` | `OtaBegin`   | `size` (3..7)                         |
+| `0x05` | `OtaData`    | `offset` (3..7), 8 image bytes (7..15) |
+| `0x06` | `OtaEnd`     | `crc` (3..7)                          |
+| `0x07` | `OtaConfirm` | `crc` (3..7), `size` (7..11)          |
+
+The Control echoes any seq. The Brain uses fixed ones so it knows what a reply answers: `0x01` for Begin and
+Data, `0xE0` for End, `0xC0` for Confirm.
+
+**OTA reply.** From an accepted `OtaBegin` until the Control reboots, replies carry the transfer instead of
+the pose: `position: u32` (3..7, the next offset the Control expects), `size: u32` (7..11), bytes 11..15 zero.
+Any non-OTA command ends the transfer and pose replies come back.
+
+| Step | Control does | Status |
+|------|--------------|--------|
+| `OtaBegin` | sends `Stop` to the motors, opens a transfer at position 0 (restarts one already open) | `Ack`; `BadArgument` if size is 0, not a multiple of 8 or too big; `QueueFull` if the Stop didn't fit |
+| `OtaData` | writes the 8 bytes if `offset` is the expected position, erasing each 4 KB sector first; ignores any other offset (resend from `position`) | `Ack`; `BadArgument` with no open transfer |
+| `OtaEnd` | checks position = size and the CRC, selects the new slot, **reboots right after the exchange that carries this Ack** | `Ack`; `BadArgument` on a missing chunk or CRC mismatch |
+| `OtaConfirm` | checks the CRC of the running image, marks it valid | `Ack` if it runs that image; `BadArgument` if not (e.g. rolled back) |
+
+**Trial boot.** The new image gets one boot. If the Control reboots again before an `OtaConfirm` matching its
+image, it rolls back to the previous slot. A flash error during any step answers `BadArgument`.
+
+The Brain side is `pushImage` in the BrainBoard repo (`components/control_link/src/ota_push.cpp`).

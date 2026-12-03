@@ -18,7 +18,7 @@ Board on USB, `source ~/export-esp.sh`, then:
 
 ```sh
 cargo hil                                           # every suite
-cargo hil --test math --test protocol --test board  # everything that doesn't need the OTOS
+cargo hil --test math --test protocol --test board --test ota  # everything that doesn't need the OTOS
 cargo hil --test protocol                           # one suite
 ```
 
@@ -37,6 +37,7 @@ OTOS reset and can fail if the sensor moved: power-cycle first.
 | math | `tests/hil/math.rs` | board | `servo_duty`, battery hysteresis |
 | protocol | `tests/hil/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
 | board | `tests/hil/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
+| ota | `tests/hil/ota.rs` | board | BEGIN size checks and `QueueFull`, out-of-order DATA, END position and CRC checks, CONFIRM, a non-OTA request cancelling the transfer, trial boot (New, PendingVerify rollback, blank otadata). Writes ota_1 and otadata, then resets otadata so the board keeps booting ota_0 |
 | otos | `tests/hil/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
 
 Each test has a one-line comment above it saying what it checks and what result it expects.
@@ -57,6 +58,7 @@ Each test has a one-line comment above it saying what it checks and what result 
 
 The 500 ms watchdog, the warm restart (embedded-test can't follow a reboot, so it was checked by hand once on the
 serial monitor), the battery mV conversion, and the motor loop itself (the control law maths is tested, the task around it isn't).
+For OTA: the reboot after END and a push from a real Brain (the Brain's host tests run against a simulated Control).
 
 ## CI
 

@@ -100,4 +100,5 @@ Any non-OTA command ends the transfer and pose replies come back.
 **Trial boot.** The new image gets one boot. If the Control reboots again before an `OtaConfirm` matching its
 image, it rolls back to the previous slot. A flash error during any step answers `BadArgument`.
 
-The Brain side is `pushImage` in the BrainBoard repo (`components/control_link/src/ota_push.cpp`).
+The Brain side is `pushImage` in the BrainBoard repo (`components/controlLink/src/otaPush.cpp`). How the Brain drives
+this link is on its [ControlLink page](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki/ControlLink).

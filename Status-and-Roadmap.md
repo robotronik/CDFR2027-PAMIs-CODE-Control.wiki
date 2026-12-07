@@ -30,6 +30,8 @@ As of November 2026.
 
 ## Needs a Brain (or a USB-SPI adapter) on the bench
 
+The Brain side of the link: [ControlLink](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki/ControlLink).
+
 - **Frame alignment after a short frame**: if the Brain sends fewer than 16 bytes (reset mid-frame, glitch), it's
   unknown whether the next frames stay aligned. Test: send a 15-byte frame, then normal ones, and check they decode.
 - **Poll vs edge**: BrainComm checks the SPI transfer every 100 µs, because the esp-hal slave driver has no async API.

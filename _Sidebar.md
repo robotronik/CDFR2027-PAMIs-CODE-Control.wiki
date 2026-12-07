@@ -11,3 +11,7 @@
 - [[Simulator]]
 - [[Contributing]]
 - [[Status and Roadmap|Status-and-Roadmap]]
+
+**BrainBoard**
+
+- [Wiki](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki)

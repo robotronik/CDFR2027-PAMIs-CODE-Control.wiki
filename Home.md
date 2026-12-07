@@ -5,7 +5,8 @@ The board is an ESP32-S3 running Rust `no_std` on esp-hal 1.2 and the Embassy as
 
 The board does the low-level work. It drives the 3-wheel holonomic drivetrain, reads the OTOS odometry sensor,
 moves 4 servos and watches the battery. It doesn't plan anything: the **BrainBoard** sends it commands over SPI
-(go to a pose, stop, set a servo) and gets the robot's position back in every reply.
+(go to a pose, stop, set a servo) and gets the robot's position back in every reply. The Brain firmware has its own
+[wiki](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki).
 
 ```
  BrainBoard ──SPI──► ESP32-S3 control board ──► 3 DC motors (DRV8871)

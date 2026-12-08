@@ -14,6 +14,9 @@ As of November 2026.
 - **Motor control law**: PID per axis plus projection onto the 3 omni wheels (see [[Motion Control|Motion-Control]]).
   Its tests run on the PC (`tests/host/`), and the [[Simulator]] runs it against a motor model.
 
+- **SetPose** (`0x08`): writing the start pose into the OTOS. Its HIL tests (decoding, `encode_pose` round trip, a
+  write read back from the sensor) compile but haven't run on the board.
+
 ## Stub or missing
 
 - **Match start**: the boot button only logs presses.

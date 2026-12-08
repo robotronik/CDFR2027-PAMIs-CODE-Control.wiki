@@ -35,10 +35,10 @@ OTOS reset and can fail if the sensor moved: power-cycle first.
 |-------|------|-------|--------|
 | host | `tests/host/src/lib.rs` | PC | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
 | math | `tests/hil/math.rs` | board | `servo_duty`, battery hysteresis |
-| protocol | `tests/hil/protocol.rs` | board | CRC-8, frame decoding and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
+| protocol | `tests/hil/protocol.rs` | board | CRC-8, frame decoding (SetPose included) and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
 | board | `tests/hil/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |
 | ota | `tests/hil/ota.rs` | board | BEGIN size checks and `QueueFull`, out-of-order DATA, END position and CRC checks, CONFIRM, a non-OTA request cancelling the transfer, trial boot (New, PendingVerify rollback, blank otadata). Writes ota_1 and otadata, then resets otadata so the board keeps booting ota_0 |
-| otos | `tests/hil/otos.rs` | board + OTOS | pose decoding (3 tests), plus a real init and read at rest |
+| otos | `tests/hil/otos.rs` | board + OTOS | pose decoding (3 tests), `encode_pose` round trip, plus a real init and read at rest and a real pose write read back |
 
 Each test has a one-line comment above it saying what it checks and what result it expects.
 

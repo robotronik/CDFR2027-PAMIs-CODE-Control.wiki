@@ -4,6 +4,14 @@ The BrainBoard is the SPI master (mode 0), the PAMI is the slave. Every transact
 exactly **16 bytes** in each direction. Multi-byte values are little-endian, floats are IEEE-754
 `f32`, distances in **mm**, angles in **rad** (except the servo angle, see below).
 
+## Frame
+
+Poses (in `TargetPos`, `SetPose` and every reply) are in the OTOS frame until the Brain sends `SetPose`: origin
+where the PAMI powered on, x forward, y left, theta counter-clockwise. The Brain sends its start pose with `SetPose`
+once, at the start signal. From then on every pose is in the **table frame**, the same as the main robot and the
+vision mast: origin at the table center, x across the 2000 mm width, y along the 3000 mm length, theta
+counter-clockwise from +x.
+
 ## Handshake pin
 
 The PAMI drives the handshake pin **high** when it has armed a transfer with a fresh reply frame,
@@ -33,6 +41,7 @@ the PAMI handles it like a `Stop`: it brakes, then holds its position. Frames wi
 | `0x02` | `TargetPos` | `x: f32` (3..7), `y: f32` (7..11), `theta: f32` (11..15)   |
 | `0x03` | `SetServo`  | `id: u8` (3), `angle_deg: u8` (4, 0..=180), rest ignored   |
 | `0x04`..`0x07` | OTA | see [Firmware update (OTA)](#firmware-update-ota)   |
+| `0x08` | `SetPose`   | same layout as `TargetPos`. Overwrites the OTOS pose (see [Frame](#frame)), then holds the current position. Non-finite floats give `BadArgument` |
 
 ## Reply frame (PAMI -> Brain)
 

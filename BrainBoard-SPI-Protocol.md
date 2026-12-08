@@ -6,7 +6,7 @@ exactly **16 bytes** in each direction. Multi-byte values are little-endian, flo
 
 ## Frame
 
-Poses (in `TargetPos`, `SetPose` and every reply) are in the OTOS frame until the Brain sends `SetPose`: origin
+Poses (in `TargetPose`, `SetPose` and every reply) are in the OTOS frame until the Brain sends `SetPose`: origin
 where the PAMI powered on, x forward, y left, theta counter-clockwise. The Brain sends its start pose with `SetPose`
 once, at the start signal. From then on every pose is in the **table frame**, the same as the main robot and the
 vision mast: origin at the table center, x across the 2000 mm width, y along the 3000 mm length, theta
@@ -38,10 +38,10 @@ the PAMI handles it like a `Stop`: it brakes, then holds its position. Frames wi
 |--------|-------------|------------------------------------------------------------|
 | `0x00` | `Nop`       | ignored (send zeros). Use it to just read the position.    |
 | `0x01` | `Stop`      | ignored. Brake, then hold the current position.            |
-| `0x02` | `TargetPos` | `x: f32` (3..7), `y: f32` (7..11), `theta: f32` (11..15)   |
+| `0x02` | `TargetPose` | `x: f32` (3..7), `y: f32` (7..11), `theta: f32` (11..15)   |
 | `0x03` | `SetServo`  | `id: u8` (3), `angle_deg: u8` (4, 0..=180), rest ignored   |
 | `0x04`..`0x07` | OTA | see [Firmware update (OTA)](#firmware-update-ota)   |
-| `0x08` | `SetPose`   | same layout as `TargetPos`. Overwrites the OTOS pose (see [Frame](#frame)), then holds the current position. Non-finite floats give `BadArgument` |
+| `0x08` | `SetPose`   | same layout as `TargetPose`. Overwrites the OTOS pose (see [Frame](#frame)), then holds the current position. Non-finite floats give `BadArgument` |
 
 ## Reply frame (PAMI -> Brain)
 
@@ -50,7 +50,7 @@ the PAMI handles it like a `Stop`: it brakes, then holds its position. Frames wi
 | 0     | magic  | `0xA5`                                                      |
 | 1     | status | bits 0-4: result of the **previous** command, bits 5-7: flags (below) |
 | 2     | seq    | seq byte of the previous command                            |
-| 3..15 | pos    | `x: f32`, `y: f32`, `theta: f32`: latest odometry (mm, rad) |
+| 3..15 | pose   | `x: f32`, `y: f32`, `theta: f32`: latest odometry (mm, rad) |
 | 15    | crc    | CRC-8 of bytes 0..15                                        |
 
 SPI is full-duplex and the reply is loaded before the Brain clocks, so the status for command N
@@ -73,7 +73,7 @@ Mask the flags off (`status & 0x1F`) before reading the status code.
 | Bit | Mask   | Flag               | Meaning                                                                 |
 |-----|--------|--------------------|-------------------------------------------------------------------------|
 | 5   | `0x20` | restarted          | the PAMI rebooted after a crash, an OTA update or a rollback. Set until the first frame with a valid magic and CRC. Resend the current target. |
-| 6   | `0x40` | odometry not ready | the OTOS hasn't produced a position yet, `pos` is 0. Nothing moves, and motion commands get `QueueFull` once 4 are waiting. |
+| 6   | `0x40` | odometry not ready | the OTOS hasn't produced a pose yet, `pose` is 0. Nothing moves, and motion commands get `QueueFull` once 4 are waiting. |
 | 7   | `0x80` | battery low        | battery below 7.0 V (2S LiPo at 3.5 V per cell). Clears above 7.2 V.    |
 
 After a crash the PAMI cuts its motors and reboots (no OTOS calibration, so it is quick). The OTOS keeps tracking

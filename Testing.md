@@ -4,7 +4,7 @@ Tests that touch the HAL run **on the board** with [embedded-test](https://githu
 (`tests/hil/`), and probe-rs collects the results over USB (RTT). QEMU and the Espressif emulator don't handle the
 Embassy timers, so there's no emulator option.
 
-The HAL-free maths (`wrap_angle`, `RobotPos` subtraction, `motor_duty`, the control law) runs **on the PC** in
+The HAL-free maths (`wrap_angle`, `RobotPose` subtraction, `motor_duty`, the control law) runs **on the PC** in
 `tests/host/`, a small stable-Rust crate that includes the firmware files with `#[path]`:
 
 ```sh
@@ -33,7 +33,7 @@ OTOS reset and can fail if the sensor moved: power-cycle first.
 
 | Suite | File | Needs | Covers |
 |-------|------|-------|--------|
-| host | `tests/host/src/lib.rs` | PC | `wrap_angle`, `RobotPos` subtraction, `motor_duty`, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
+| host | `tests/host/src/lib.rs` | PC | `wrap_angle`, `RobotPose` subtraction, `motor_duty`, control law (wheel projection, heading, saturation, integral clamp, D-term sign) |
 | math | `tests/hil/math.rs` | board | `servo_duty`, battery hysteresis |
 | protocol | `tests/hil/protocol.rs` | board | CRC-8, frame decoding (SetPose included) and every error status, reply encoding and flags, `handle` routing and `QueueFull` |
 | board | `tests/hil/board.rs` | board | the panic motor stop really pulls a motor pin low while PWM runs at 100 % |

@@ -26,7 +26,7 @@ the borrow checker enforces. There are no global mutable variables. Tasks talk o
                     MOTION_COMMANDS (Channel, 4)            
    BrainComm ─────────────────────────────────────────► MotorControl
    (Core 0)  ◄───────────────────────────────────────── (Core 1)
-                    ROBOT_POS (Watch, latest pose)          
+                    ROBOT_POSE (Watch, latest pose)          
        │  ▲
        │  └─────── BATTERY_LOW (Watch, bool) ◄──────── Battery
        ▼
@@ -74,7 +74,7 @@ src/
 ├── lib.rs             makes the modules importable from tests/
 ├── board.rs           pin map and peripheral ownership (the single source of truth)
 ├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
-├── motor_control/     motors.rs (task) + control_law.rs (PID, pure) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPos, RobotVel, wrap_angle)
+├── motor_control/     motors.rs (task) + control_law.rs (PID, pure) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPose, RobotVel, wrap_angle)
 ├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
 └── utility/           battery.rs, button.rs, led.rs
 tests/hil/             on-board test suites, one file per suite

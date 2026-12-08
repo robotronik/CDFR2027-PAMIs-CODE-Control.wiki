@@ -6,7 +6,7 @@ All of it runs on core 1, in `MotorControlTask` (`src/motor_control/motors.rs`).
 
 Every 20 ms:
 
-1. **Take every waiting command** from the `MOTION_COMMANDS` inbox. The last one wins: a `TargetPos` replaces the target,
+1. **Take every waiting command** from the `MOTION_COMMANDS` inbox. The last one wins: a `TargetPose` replaces the target,
    and a `Stop` is remembered until the pose is known. The inbox is read before the sensor, so commands keep
    flowing even during an OTOS outage.
 2. **Read the OTOS** (12 bytes over I2C). On error, the motors brake (both H-bridge inputs high) for this tick and the loop skips
@@ -16,14 +16,14 @@ Every 20 ms:
 4. **Compute** `target - current` (theta wrapped to take the short way round) and `dt` (capped at 50 ms).
 5. **Control law**: `ControlLoop::calculate_motor_commands(error, velocity, heading, dt)` returns one signed duty per
    motor in -1000..=1000 (see [Control law](#control-law) below).
-6. **Drive** the three H-bridges with `motor_duty()`, and **publish** the pose to `ROBOT_POS` for BrainComm.
+6. **Drive** the three H-bridges with `motor_duty()`, and **publish** the pose to `ROBOT_POSE` for BrainComm.
 
 ## Commands
 
 | Command | Effect |
 |---------|--------|
-| `TargetPos { x, y, theta }` | Drive to this pose (world frame, mm and rad) |
-| `SetPose { x, y, theta }` | Write this pose into the OTOS (registers `0x20`-`0x25`), then hold where the robot is in the new frame. A `TargetPos` taken in the same tick still wins. If the write fails, the motors brake and it is retried next tick |
+| `TargetPose { x, y, theta }` | Drive to this pose (world frame, mm and rad) |
+| `SetPose { x, y, theta }` | Write this pose into the OTOS (registers `0x20`-`0x25`), then hold where the robot is in the new frame. A `TargetPose` taken in the same tick still wins. If the write fails, the motors brake and it is retried next tick |
 | `Stop` | **Brake, then hold** the pose the robot was at when the Stop was handled. The robot doesn't coast: the control loop actively resists being pushed. |
 
 Stop is sent by the Brain (opcode `0x01`) or by BrainComm itself after 500 ms without a valid frame (see [[Safety]]).
@@ -36,7 +36,7 @@ is kept from before the crash, and the robot doesn't drive back to (0, 0, 0).
 - **World frame** = the OTOS frame at the last tracking reset (power-on): x forward, y left, theta counter-clockwise,
   in [-pi, pi). Once the Brain's `SetPose` has written the start pose, it is the **table frame** (see the
   [[SPI protocol|BrainBoard-SPI-Protocol]]).
-- `RobotPos` is a pose only (x, y, theta). The OTOS velocity comes separately as `RobotVel` (vx, vy, omega), also in
+- `RobotPose` is a pose only (x, y, theta). The OTOS velocity comes separately as `RobotVel` (vx, vy, omega), also in
   the world frame. The pose error is in the world frame too; the control law uses the heading to find which way each
   wheel faces.
 
@@ -74,9 +74,9 @@ Written against the sensor firmware's `Firmware/SFE/Inc/registers.h`.
 | `0x06` IMU calibration | write the sample count (255, about 0.6 s), it counts down to 0 |
 | `0x07` reset | `0x01` zeroes the tracked pose |
 | `0x20`-`0x2B` | x, y, h, vx, vy, vh as six `i16` LE, read in one burst (the sensor latches a coherent snapshot) |
-| `0x20`-`0x25` (write) | `set_pos()` writes x, y, h in one burst: the sensor only applies a pose once all six bytes are written |
+| `0x20`-`0x25` (write) | `set_pose()` writes x, y, h in one burst: the sensor only applies a pose once all six bytes are written |
 
-Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose()` turns the 12 raw bytes into a `(RobotPos, RobotVel)` pair, and `read_pos()` returns the same. `encode_pose()` is its inverse for the 6 position bytes. `read_pos()` gives up after 5 ms (`Error::Timeout`), because
+Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose()` turns the 12 raw bytes into a `(RobotPose, RobotVel)` pair, and `read_pose()` returns the same. `encode_pose()` is its inverse for the 6 position bytes. `read_pose()` gives up after 5 ms (`Error::Timeout`), because
 esp-hal's default I2C config never times out. The I2C calls in `init()` have no timeout.
 
 `init()` on a **cold boot**: wait for the product ID, calibrate the IMU, wait up to 2 s for the countdown, then reset tracking.

@@ -45,6 +45,7 @@ INFO - Board config done
 
 After that you'll see `OTOS: not responding` warnings every 500 ms if the sensor isn't plugged in. You'll also see
 `no valid frame for 500 ms` if no BrainBoard is connected. Both are expected on a bare board.
+To turn a component off, see the debug flags in [[Architecture]].
 
 ## Logs
 
@@ -63,5 +64,5 @@ Rebuild after changing it. At `debug`, BrainComm logs every request and MotorCon
 See [[Testing]]. The short version, with the board on USB:
 
 ```sh
-cargo hil --test math --test protocol --test board
+cargo hil --test math --test protocol --test board --test ota
 ```

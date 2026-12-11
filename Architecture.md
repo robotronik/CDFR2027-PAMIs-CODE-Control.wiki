@@ -1,12 +1,12 @@
 # Architecture
 
-## Two cores, five tasks
+## Two cores, six tasks
 
 The ESP32-S3 has two cores, and each one runs its own Embassy executor.
 
 | Core | Task | Job | Rate |
 |------|------|-----|------|
-| 1 | `MotorControlTask` | Reads the OTOS, runs the control law, drives the 3 motors | 50 Hz (20 ms tick) |
+| 1 | `MotorControlTask` | Reads the OTOS, runs the control law, drives the 3 motors | 100 Hz (10 ms tick) |
 | 0 | `BrainCommTask` | SPI slave to the BrainBoard, routes requests, sends replies | one frame per Brain transaction |
 | 0 | `ServoControlTask` | Sets the 4 servo PWM outputs | on command |
 | 0 | `BatteryTask` | Measures the battery, publishes a low flag | 1 Hz |
@@ -46,19 +46,35 @@ type aliases (`motor_control/motor_commands.rs`, `servo_control/servo_commands.r
 
 1. Start the logger, then `Board::init()`: clocks at max, the Embassy time driver on TIMG0, every pin set to a
    safe level (motor and servo pins low).
-2. Start core 1. The OTOS driver is created **inside** the core-1 closure, because async esp-hal drivers bind their
+2. `trial_boot()`: an OTA image that was booted once and never confirmed is rolled back, and the chip restarts.
+3. Start core 1. The OTOS driver is created **inside** the core-1 closure, because async esp-hal drivers bind their
    interrupt to the core that creates them. MotorControl is then spawned there.
-3. Spawn the core-0 tasks: LED, button, battery, servos, BrainComm.
-4. MotorControl calibrates the OTOS IMU (about 0.6 s, robot must stay still), zeroes the pose, then starts its 20 ms loop.
+4. Spawn the core-0 tasks: LED, button, battery, servos, BrainComm.
+5. MotorControl calibrates the OTOS IMU (about 0.6 s, robot must stay still), zeroes the pose, then starts its 10 ms loop.
    Until its first OTOS read, BrainComm flags "odometry not ready".
 
-After a panic the chip restarts itself and step 4 skips the calibration, so the pose survives (see [[Safety]]).
+After a panic or an OTA update the chip restarts itself and step 5 skips the calibration, so the pose survives (see [[Safety]]).
+
+## Debug flags (`src/debug.rs`)
+
+For bench tests, each component can be turned off by setting its flag to `false`. The firmware logs a warning at
+boot when one is off. **Never commit one set to `false`.**
+
+| Flag | When `false` |
+|------|--------------|
+| `DEBUG_ENABLE_BRAIN_COMM` | No SPI link to the Brain, so no OTA either: reflash over USB |
+| `DEBUG_ENABLE_MOTOR_CONTROL` | Core 1 doesn't start: no OTOS, no motors. Nothing empties the motion inbox, so after 4 commands the Brain gets `QueueFull`, including for `OtaBegin` |
+| `DEBUG_ENABLE_MOTORS` | The wheels roll freely but the OTOS is still read: push the robot by hand to check its pose |
+| `DEBUG_ENABLE_SERVOS` | The servos ignore commands |
+| `DEBUG_ENABLE_BATTERY` | Low battery is never reported |
+
+The OTOS alone has no flag, because the control loop can't drive without a pose. The [Brain](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki/Architecture) has flags like these in its `main.cpp`.
 
 ## Request path, end to end
 
 1. BrainComm arms a 16-byte SPI DMA transfer with its reply and raises the handshake pin.
 2. The Brain clocks 16 bytes. The PAMI receives the command and sends the reply at the same time.
-3. `handle()` checks the frame (magic, CRC, opcode, arguments), then `try_send`s it to the owning task.
+3. `handle_frame()` checks the frame (magic, CRC, opcode, arguments), then `try_send`s it to the owning task.
 4. The status (`Ack`, `QueueFull`, or the decode error) goes into the **next** reply. SPI is full-duplex, so
    the current reply was already loaded before the command arrived.
 5. MotorControl takes every waiting command at its next tick (the last one wins), and ServoControl applies its
@@ -73,8 +89,9 @@ src/
 ├── main.rs            entry point: statics, core 1 start, task spawns, panic handler
 ├── lib.rs             makes the modules importable from tests/
 ├── board.rs           pin map and peripheral ownership (the single source of truth)
-├── brain_comm/        protocol.rs (wire format, pure) + communication.rs (task, handle)
-├── motor_control/     motors.rs (task) + control_law.rs (PID, pure) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPose, RobotVel, wrap_angle)
+├── debug.rs           flags that turn components off
+├── brain_comm/        communication.rs (task, SPI link, handle_frame) + protocol.rs (wire format, pure) + ota.rs (image push, trial boot)
+├── motor_control/     motor_control_task.rs (task) + motors.rs (PWM) + control_law.rs (PID, pure) + otos.rs (driver) + motor_commands.rs + robot_state.rs (RobotPose, RobotVel, wrap_angle)
 ├── servo_control/     servos.rs (task, LEDC) + servo_commands.rs
 └── utility/           battery.rs, button.rs, led.rs
 tests/hil/             on-board test suites, one file per suite

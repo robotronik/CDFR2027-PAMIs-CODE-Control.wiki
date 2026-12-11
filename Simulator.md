@@ -13,7 +13,7 @@ It builds with stable Rust for the PC (pinned in `sim/rust-toolchain.toml`), so 
 
 ## The window
 
-- **Left**: sliders for the gains (Kp, Ki, Kd, integral limit, wheel distance), the motor model (max speed, tau,
+- **Left**: sliders for the gains (Kp, Ki, Kd, integral limit, wheel distance, max wheel speed), the motor model (max speed, tau,
   deadband) and the run (start and target pose, θ in degrees, duration). Any change re-runs the whole simulation
   (a 5 s run takes well under 1 ms). *Reset to defaults* restores the values below. Under the sliders, a
   **Performance** table grades each axis (x, y, θ) in green, yellow or red.
@@ -45,14 +45,10 @@ Each wheel's speed follows its duty with a first-order lag:
 - **deadband**: duty fraction under which the motor doesn't turn, 8 % by default.
 
 The robot's motion comes from the wheel speeds through the inverse of the firmware's wheel projection. The model is
-stepped every 1 ms and the control law runs every 20 ms, like on the board. There's no wheel slip, no battery sag and
+stepped every 0.5 ms and the control law runs every 10 ms, like on the board. There's no wheel slip, no battery sag and
 no OTOS noise. Max speed, tau and deadband are estimates until they're measured on the robot.
 
-## What it shows so far
-
-With the placeholder gains the robot never settles. The 8 % deadband needs a command of 80, so `kp * error` stalls
-under 80 mm of error, and with `wheel_distance` at 1 mm the heading is barely controlled. Setting the wheel distance
-to about 80 mm makes θ settle.
+The firmware's default gains were tuned here, so they are only as good as those estimates.
 
 ## Code
 

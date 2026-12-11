@@ -1,8 +1,12 @@
 # Status and roadmap
 
-As of November 2026.
+As of December 2026.
 
-## Works and is tested on the board
+The December refactor (`Motors`, `MotorController`, `SpiLink`, the debug flags) compiles and passes the host tests, but
+**hasn't run on a board yet**. First check: `cargo hil`, whose `board` suite tests the new `Motors`, then a move and a Stop
+on the robot.
+
+## Works and was tested on the board (before the refactor)
 
 - SPI link to the Brain: 16-byte frames, CRC, every status code, flags, handshake, 500 ms silence stop.
 - OTOS driver: init, IMU calibration, pose reads (checked against the sensor firmware's register map).
@@ -24,7 +28,7 @@ As of November 2026.
 
 ## Needs calibration on the real robot
 
-- Control law: `wheel_distance` (center to wheel, currently a 1 mm placeholder), motor order and spin sign in
+- Control law: `wheel_distance` (center to wheel, 80 mm for now) and `max_wheel_speed` (1822 mm/s, computed), motor order and spin sign in
   `WHEEL_ANGLES`, then the gains `kp` / `ki` / `kd` and `integral_limit` in `ControlParams::DEFAULT`. Measure the
   motors (max speed, time constant, deadband) to make the [[Simulator]] match the robot.
 - OTOS linear and angular scale (registers `0x04` / `0x05`), and the mounting offset if the sensor isn't centered.

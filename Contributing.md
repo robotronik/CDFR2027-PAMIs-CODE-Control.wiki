@@ -8,10 +8,13 @@
   `(docs:)`, `(chore:)`, `(config:)`.
 - Before pushing: `cargo build`, `cargo clippy --lib --bins --tests -- -D warnings` (CI runs the same), and the
   on-board tests that cover what you changed.
-- Don't run `cargo fmt` on whole files: the repo isn't rustfmt-clean, so it would reformat unrelated code.
+- Run `cargo fmt`. `rustfmt.toml` keeps anything that fits in 100 columns on one line.
 
 ## Code conventions
 
+- **Booleans read as a question** (`is_frame_valid`, `has_restarted`), and functions that wait say so (`wait_for_brain`).
+- **One job per function**: a long one becomes a list of calls. Give each condition a name instead of chaining them in
+  one `if`, and name every number.
 - **Tasks own their hardware and data.** They talk only through `embassy_sync` channels or watches declared as statics
   in `main.rs`. No other globals.
 - Each task module defines its own inbox (command enum, depth const, type aliases), and is spawned through
@@ -22,16 +25,16 @@
 - Keep maths and protocol code free of HAL types, so it can be tested on its own.
 - Log with `info!` / `warn!` / `debug!`, not `println!`. Don't log every tick: log when something changes
   (see the OTOS error handling).
-- Comments only where the code can't explain itself, as single-line `//`. A known limitation gets
+- Comments only for the non-obvious *why*, as single-line `//`. A known limitation gets
   `// shortcut: <the limit>, <when to upgrade>`.
 
 ## Adding a Brain command
 
-1. `brain_comm/protocol.rs`: add a `Request` variant and its arm in `decode`, including argument checks
+1. `brain_comm/protocol.rs`: add an `opcode` constant, a `Request` variant and its arm in `decode`, including argument checks
    (out-of-range values return `BadArgument`).
-2. `brain_comm/communication.rs`: route it in `handle` with `try_send` to the owning task's inbox.
+2. `brain_comm/communication.rs`: route it in `handle_frame` with `try_send` to the owning task's inbox.
 3. Owning task: add the command to its inbox enum and handle it.
-4. `tests/hil/protocol.rs`: a decode test (valid and invalid arguments) and a `handle` routing test.
+4. `tests/hil/protocol.rs`: a decode test (valid and invalid arguments) and a `handle_frame` routing test.
 5. Wiki: add the opcode to [[BrainBoard SPI Protocol|BrainBoard-SPI-Protocol]] so the Brain team can implement it.
 
 ## Adding a task

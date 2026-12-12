@@ -8,11 +8,13 @@ moves 4 servos and watches the battery. It doesn't plan anything: the **BrainBoa
 (go to a pose, stop, set a servo) and gets the robot's position back in every reply. The Brain firmware has its own
 [wiki](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki).
 
-```
- BrainBoard ──SPI──► ESP32-S3 control board ──► 3 DC motors (DRV8871)
- (strategy)  ◄──────  (this firmware)        ──► 4 RC servos
-                              ▲               ◄── OTOS odometry (I2C)
-                              └────────────────── battery voltage (ADC)
+```mermaid
+flowchart LR
+    brain["BrainBoard<br/>(strategy)"] <-->|SPI| control["ESP32-S3 control board<br/>(this firmware)"]
+    control --> motors["3 DC motors<br/>(DRV8871)"]
+    control --> servos["4 RC servos"]
+    otos["OTOS odometry"] -->|I2C| control
+    battery["Battery voltage"] -->|ADC| control
 ```
 
 ## Pages

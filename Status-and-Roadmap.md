@@ -32,6 +32,8 @@ on the robot.
 
 ## Needs calibration on the real robot
 
+The steps, in order, are on [[Bench Bring-up|Bench-Bring-up]].
+
 - Control law: `wheel_distance` (center to wheel, 80 mm for now) and `max_wheel_speed` (1822 mm/s, computed), motor order and spin sign in
   `WHEEL_ANGLES`, then the gains `kp` / `ki` / `kd` and `integral_limit` in `ControlParams::DEFAULT`. Measure the
   motors (max speed, time constant, deadband) to make the [[Simulator]] match the robot.

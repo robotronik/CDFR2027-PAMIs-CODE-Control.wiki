@@ -8,6 +8,7 @@
 - [[Servos, Battery and IO|Servos-Battery-and-IO]]
 - [[Safety]]
 - [[Testing]]
+- [[Bench Bring-up|Bench-Bring-up]]
 - [[Simulator]]
 - [[Contributing]]
 - [[Status and Roadmap|Status-and-Roadmap]]

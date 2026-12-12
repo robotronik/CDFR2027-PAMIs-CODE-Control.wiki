@@ -15,3 +15,8 @@
 **BrainBoard**
 
 - [Wiki](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki)
+
+**Electronics**
+
+- [ELEC repo](https://github.com/robotronik/CDFR2027-PAMIs-ELEC)
+- [ControlBoard schematic](https://kicanvas.org/?github=https://github.com/robotronik/CDFR2027-PAMIs-ELEC/tree/master/ControlBoard)

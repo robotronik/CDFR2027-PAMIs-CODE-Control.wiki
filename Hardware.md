@@ -3,6 +3,10 @@
 ESP32-S3-WROOM-1 on Robotronik's PAMI control board. `src/board.rs` is the single source of truth: if this page
 and the code disagree, the code wins, so fix this page.
 
+The board design is `ControlBoard/` in [CDFR2027-PAMIs-ELEC](https://github.com/robotronik/CDFR2027-PAMIs-ELEC/tree/master/ControlBoard) (KiCad), also
+viewable [in the browser with KiCanvas](https://kicanvas.org/?github=https://github.com/robotronik/CDFR2027-PAMIs-ELEC/tree/master/ControlBoard). The pin map below was checked against
+its netlist (ELEC commit `158dd19`, 2026-12-12): every pin matches.
+
 ## Pin map
 
 | Subsystem | Signal | GPIO | Peripheral | Owner task |
@@ -21,6 +25,37 @@ and the code disagree, the code wins, so fix this page.
 | Debug UART (connector UART1) | TX / RX | 43 / 44 | UART0 | not used, not claimed in `board.rs` |
 
 Logs and flashing go through the ESP32-S3's built-in USB port, not through UART0.
+
+## Connectors
+
+From the ELEC schematic. Pin 1 is the first pin of each connector's footprint.
+
+| Connector | Type | Pins |
+|-----------|------|------|
+| `SPI1` | JST XH, 7 pins | to the BrainBoard, see below |
+| `I2C1` | JST XH, 4 pins | 1 SCL, 2 SDA, 3 +3.3 V, 4 GND (the OTOS) |
+| `SERVO_1` to `SERVO_4` | JST XH, 3 pins | 1 GND, 2 +5 V, 3 signal |
+| `DC_OUT_1` to `DC_OUT_3` | JST XH, 2 pins | motor 1 to 3: DRV8871 OUT1, OUT2 |
+| `UART1` | 2.54 mm header, 4 pins | 1 GND, 2 TX (IO43), 3 RX (IO44), 4 +3.3 V |
+| `C_BATT1` | XT30 | battery: 1 +, 2 GND |
+| `BAU1` | XT30 | emergency stop button, in series with the battery + (then fuse `F1` and `Q1`, giving `BATT`) |
+| `USB_C1` | USB-C | USB 2.0 to the ESP32-S3: flashing and logs |
+
+### Board-to-board link (`SPI1`)
+
+| Signal | `SPI1` pin | Control GPIO | Brain GPIO | Driven by |
+|--------|-----------|--------------|------------|-----------|
+| CLK | 1 | 38 | 12 | Brain |
+| CS | 2 | 39 | 10 | Brain |
+| Handshake | 3 | 40 | 9 | Control |
+| MISO | 4 | 41 | 11 | Control |
+| MOSI | 5 | 42 | 13 | Brain |
+| BATT | 6 | | | battery voltage, after the emergency stop and fuse |
+| GND | 7 | | | |
+
+The Brain GPIOs come from `main/board.hpp` in the [Brain repo](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain).
+The BrainBoard's connector pin order is in its Altium files and isn't checked here: check a cable against both boards
+before plugging it in, since pin 6 carries the battery voltage.
 
 ## Notes per subsystem
 

@@ -80,14 +80,17 @@ Written against the sensor firmware's `Firmware/SFE/Inc/registers.h`.
 | `0x00` product ID | must read `0x5F`. `init()` retries every 500 ms until it does |
 | `0x06` IMU calibration | write the sample count (255, about 0.6 s), it counts down to 0 |
 | `0x07` reset | `0x01` zeroes the tracked pose |
+| `0x0F` self-test | write `0x01` to start; bit 2 = passed, bit 3 = failed. Tests the IMU only, about 25 ms |
+| `0x1F` status | bit 6 = optical chip error, bit 7 = IMU error. Set by any failure since power-on, never cleared |
 | `0x20`-`0x2B` | x, y, h, vx, vy, vh as six `i16` LE, read in one burst (the sensor latches a coherent snapshot) |
 | `0x20`-`0x25` (write) | `set_pose()` writes x, y, h in one burst: the sensor only applies a pose once all six bytes are written |
 
-Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose_and_velocity()` turns the 12 raw bytes into a `(RobotPose, RobotVel)` pair, and `read_pose_and_velocity()` returns the same. `encode_pose()` is its inverse for the 6 position bytes. `read_pose_and_velocity()` and `set_pose()` give up after 5 ms (`Error::Timeout`), because
-esp-hal's default I2C config never times out. The I2C calls in `init()` have no timeout.
+Scales (i16 full scale): ±10 m, ±180°, ±5 m/s, ±2000°/s. `decode_pose_and_velocity()` turns the 12 raw bytes into a `(RobotPose, RobotVel)` pair, and `read_pose_and_velocity()` returns the same. `encode_pose()` is its inverse for the 6 position bytes. Every I2C call gives up after 5 ms (`Error::Timeout`), because
+esp-hal's default I2C config never times out.
 
-`init()` on a **cold boot**: wait for the product ID, calibrate the IMU, wait up to 2 s for the countdown, then reset tracking.
-The robot must stay still during this. If the IMU never finishes (the sensor's firmware gives up when it gets no IMU data), it logs a warning and
+`init()` on a **cold boot**: wait for the product ID, run the IMU self-test (up to 100 ms), log the status register's
+error flags, calibrate the IMU, wait up to 2 s for the countdown, then reset tracking. The robot must stay still during this.
+A failed self-test or an error flag only logs a warning. A bus error makes `init()` retry every 500 ms. If the IMU never finishes (the sensor's firmware gives up when it gets no IMU data), it logs a warning and
 carries on, but the heading may drift.
 
 `init()` **after a software restart** (panic, OTA): wait for the product ID, then return. The OTOS kept tracking on its own, so the

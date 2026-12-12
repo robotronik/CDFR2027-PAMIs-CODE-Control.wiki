@@ -50,10 +50,11 @@ type aliases (`motor_control/motor_commands.rs`, `servo_control/servo_commands.r
 3. Start core 1. The OTOS driver is created **inside** the core-1 closure, because async esp-hal drivers bind their
    interrupt to the core that creates them. MotorControl is then spawned there.
 4. Spawn the core-0 tasks: LED, button, battery, servos, BrainComm.
-5. MotorControl calibrates the OTOS IMU (about 0.6 s, robot must stay still), zeroes the pose, then starts its 10 ms loop.
+5. MotorControl runs the OTOS IMU self-test, logs any error flags from its status register, calibrates the IMU
+   (about 0.6 s, robot must stay still), zeroes the pose, then starts its 10 ms loop.
    Until its first OTOS read, BrainComm flags "odometry not ready".
 
-After a panic or an OTA update the chip restarts itself and step 5 skips the calibration, so the pose survives (see [[Safety]]).
+After a panic or an OTA update the chip restarts itself and step 5 skips the self-test and calibration, so the pose survives (see [[Safety]]).
 
 ## Debug flags (`src/debug.rs`)
 
@@ -67,6 +68,11 @@ boot when one is off. **Never commit one set to `false`.**
 | `DEBUG_ENABLE_MOTORS` | The wheels roll freely but the OTOS is still read: push the robot by hand to check its pose |
 | `DEBUG_ENABLE_SERVOS` | The servos ignore commands |
 | `DEBUG_ENABLE_BATTERY` | Low battery is never reported |
+
+`DEBUG_MOTION_COMMANDS` works the other way round: it is committed `false`. Set to `true`, it starts a task that
+sends a hard-coded list of `TargetPose`s to MotorControl, one per `SEND_DELAY_MS`, to tune the control loop without a
+Brain. Turn `DEBUG_ENABLE_BRAIN_COMM` off with it: with no Brain connected, BrainComm sends a `Stop` after 500 ms that
+cancels the first pose. Poses are relative to where the robot booted, since nobody sends `SetPose`.
 
 The OTOS alone has no flag, because the control loop can't drive without a pose. The [Brain](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki/Architecture) has flags like these in its `main.cpp`.
 

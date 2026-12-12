@@ -18,6 +18,10 @@ on the robot.
 - **Motor control law**: PID per axis plus projection onto the 3 omni wheels (see [[Motion Control|Motion-Control]]).
   Its tests run on the PC (`tests/host/`), and the [[Simulator]] runs it against a motor model.
 
+- **OTOS self-test and status check** at cold boot, and the 5 ms timeout on every OTOS I2C call.
+
+- **`DEBUG_MOTION_COMMANDS`**: the pose sequence for tuning the control loop without a Brain.
+
 - **SetPose** (`0x08`): writing the start pose into the OTOS. Its HIL tests (decoding, `encode_pose` round trip, a
   write read back from the sensor) compile but haven't run on the board.
 

@@ -1,0 +1,66 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 450' width='1100' height='450' role='img' aria-label='ControlBoard tasks per core and the channels between them'>
+<title>ControlBoard tasks per core and the channels between them</title>
+<style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
+.t{fill:#1f2328}.m{fill:#59636e}
+.ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
+.brain{stroke:#0969da}.brainf{fill:#0969da}.braint{fill:#0969da}
+.ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
+.ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
+.bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
+@media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
+.box{fill:#151b23;stroke:#3d444d}
+.t{fill:#e6edf3}.m{fill:#9198a1}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+.brain{stroke:#4493f8}.brainf{fill:#4493f8}.braint{fill:#4493f8}
+.ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
+.ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
+.bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
+}</style>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
+
+<rect x='20' y='30' width='650' height='400' rx='10' class='zone' />
+<text x='34' y='52' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='start' class='m'>Core 0</text>
+<rect x='820' y='30' width='260' height='400' rx='10' class='zone' />
+<text x='834' y='52' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='start' class='m'>Core 1</text>
+<rect x='330' y='60' width='220' height='60' rx='8' class='box' stroke-dasharray='6 4'/>
+<text x='440.0' y='86.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>DebugMotionCommands</text>
+<text x='440.0' y='105.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>only with its debug flag</text>
+<rect x='330' y='160' width='220' height='70' rx='8' class='box brain' />
+<text x='440.0' y='191.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>BrainComm</text>
+<text x='440.0' y='210.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>SPI2 + DMA, flash (OTA)</text>
+<rect x='40' y='160' width='150' height='70' rx='8' class='box' />
+<text x='115.0' y='191.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>Battery</text>
+<text x='115.0' y='210.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>ADC1, GPIO1</text>
+<rect x='330' y='330' width='220' height='70' rx='8' class='box' />
+<text x='440.0' y='361.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>ServoControl</text>
+<text x='440.0' y='380.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>LEDC, 4 servo pins</text>
+<rect x='40' y='280' width='150' height='56' rx='8' class='box' />
+<text x='115.0' y='304.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>Led</text>
+<text x='115.0' y='323.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>GPIO16</text>
+<rect x='40' y='352' width='150' height='56' rx='8' class='box' />
+<text x='115.0' y='376.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>Button</text>
+<text x='115.0' y='395.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>GPIO0</text>
+<rect x='850' y='160' width='200' height='90' rx='8' class='box ctrl' />
+<text x='950.0' y='201.0' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='14' font-weight='600' text-anchor='middle' class='t'>MotorControl</text>
+<text x='950.0' y='220.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>MCPWM0, I2C0 (OTOS)</text>
+<path d='M550,182 L850,182' class='ln' marker-end='url(#ah)'/>
+<text x='610.8' y='174' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='12' font-weight='normal' text-anchor='start' class='t'>MOTION_COMMANDS</text>
+<text x='726.8' y='174' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>Channel, 4</text>
+<path d='M850,212 L550,212' class='ln' marker-end='url(#ah)'/>
+<text x='619.44' y='232' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='12' font-weight='normal' text-anchor='start' class='t'>ROBOT_POSE</text>
+<text x='699.44' y='232' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>Watch, latest</text>
+<path d='M550,90 L950,90 L950,160' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='660.8' y='82' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='12' font-weight='normal' text-anchor='start' class='t'>MOTION_COMMANDS</text>
+<text x='776.8' y='82' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>debug only</text>
+<path d='M190,195 L330,195' class='ln' marker-end='url(#ah)'/>
+<text x='260' y='187' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='12' font-weight='normal' text-anchor='middle' class='t'>BATTERY_LOW</text>
+<text x='260' y='213' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Watch, bool</text>
+<path d='M440,230 L440,330' class='ln' marker-end='url(#ah)'/>
+<text x='450' y='276' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='12' font-weight='normal' text-anchor='start' class='t'>SERVO_COMMANDS</text>
+<text x='450' y='292' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>Channel, 4</text>
+</svg>

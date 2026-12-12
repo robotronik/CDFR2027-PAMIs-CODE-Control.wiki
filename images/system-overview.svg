@@ -1,6 +1,8 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 400' width='1160' height='400' role='img' aria-label='PAMI system overview: BrainBoard and ControlBoard, their sensors, actuators and links'>
 <title>PAMI system overview: BrainBoard and ControlBoard, their sensors, actuators and links</title>
 <style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
 .box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
 .t{fill:#1f2328}.m{fill:#59636e}
 .ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
@@ -8,9 +10,9 @@
 .ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
 .ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
 .bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
-.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
-.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
 @media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
 .box{fill:#151b23;stroke:#3d444d}
 .t{fill:#e6edf3}.m{fill:#9198a1}
 .ln{stroke:#9198a1}.ah{fill:#9198a1}
@@ -18,8 +20,6 @@
 .ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
 .ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
 .bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
-.zone{fill:#0d1117;stroke:#3d444d}
-.chip{fill:#212830;stroke:#3d444d}
 }</style>
 <defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
 
@@ -28,7 +28,7 @@
 <text x='105.0' y='87.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>laptop, over Wi-Fi</text>
 <rect x='20' y='168' width='170' height='64' rx='8' class='box' />
 <text x='105.0' y='196.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Vision mast</text>
-<text x='105.0' y='215.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>link not defined yet</text>
+<text x='105.0' y='215.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Wi-Fi, protocol open</text>
 <rect x='20' y='296' width='170' height='64' rx='8' class='box' />
 <text x='105.0' y='324.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>LIDAR</text>
 <text x='105.0' y='343.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>RPLIDAR C1</text>

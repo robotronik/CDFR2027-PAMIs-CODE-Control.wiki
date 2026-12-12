@@ -1,0 +1,73 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1190 330' width='1190' height='330' role='img' aria-label='ControlBoard position control loop, run every 10 ms'>
+<title>ControlBoard position control loop, run every 10 ms</title>
+<style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
+.t{fill:#1f2328}.m{fill:#59636e}
+.ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
+.brain{stroke:#0969da}.brainf{fill:#0969da}.braint{fill:#0969da}
+.ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
+.ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
+.bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
+@media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
+.box{fill:#151b23;stroke:#3d444d}
+.t{fill:#e6edf3}.m{fill:#9198a1}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+.brain{stroke:#4493f8}.brainf{fill:#4493f8}.braint{fill:#4493f8}
+.ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
+.ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
+.bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
+}</style>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
+
+<rect x='20' y='50' width='150' height='64' rx='8' class='box' />
+<text x='95.0' y='78.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>TargetPose</text>
+<text x='95.0' y='97.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>from the Brain</text>
+<circle cx='222' cy='82.0' r='18' class='box'/>
+<text x='222' y='87.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' text-anchor='middle' class='t'>Σ</text>
+<text x='192' y='72.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>+</text>
+<text x='234' y='120.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='16' font-weight='600' text-anchor='middle' class='t'>−</text>
+<rect x='300' y='40' width='240' height='84' rx='8' class='box ctrl' />
+<text x='420.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>PID per axis</text>
+<text x='420.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>error x, y, θ × wheel_distance</text>
+<text x='420.0' y='105' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>1 mm deadzone, integral near target</text>
+<rect x='600' y='40' width='220' height='84' rx='8' class='box ctrl' />
+<text x='710.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Wheel projection</text>
+<text x='710.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>rotate by the heading,</text>
+<text x='710.0' y='105' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>3 wheels at 0°, 120°, 240°</text>
+<rect x='880' y='40' width='130' height='84' rx='8' class='box ctrl' />
+<text x='945.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Limit</text>
+<text x='945.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>largest ≤ 100 %,</text>
+<text x='945.0' y='105' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>same direction</text>
+<rect x='1060' y='40' width='90' height='84' rx='8' class='box' />
+<text x='1105.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Motors</text>
+<text x='1105.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>DRV8871</text>
+<path d='M170,82.0 L204,82.0' class='ln' marker-end='url(#ah)'/>
+<path d='M240,82.0 L300,82.0' class='ln' marker-end='url(#ah)'/>
+<text x='261' y='74.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>error</text>
+<path d='M540,82.0 L600,82.0' class='ln' marker-end='url(#ah)'/>
+<text x='570' y='74.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>axes</text>
+<path d='M820,82.0 L880,82.0' class='ln' marker-end='url(#ah)'/>
+<text x='850' y='74.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>wheels</text>
+<path d='M1010,82.0 L1060,82.0' class='ln' marker-end='url(#ah)'/>
+<text x='1035' y='74.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>duty</text>
+<rect x='1040' y='210' width='130' height='64' rx='8' class='box' />
+<text x='1105.0' y='238.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Robot</text>
+<text x='1105.0' y='257.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>3 omni wheels</text>
+<rect x='640' y='210' width='200' height='64' rx='8' class='box' />
+<text x='740.0' y='238.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>OTOS</text>
+<text x='740.0' y='257.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>pose and velocity</text>
+<path d='M1105,124 L1105,210' class='ln' marker-end='url(#ah)'/>
+<path d='M1040,242 L840,242' class='ln' marker-end='url(#ah)'/>
+<text x='940' y='234' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>moves</text>
+<path d='M640,232 L222,232 L222,100.0' class='ln' marker-end='url(#ah)'/>
+<text x='300' y='224' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>pose</text>
+<path d='M640,254 L420,254 L420,124' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='525' y='272' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>velocity (D term)</text>
+<path d='M740,210 L740,124' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='748' y='180' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>heading</text>
+<text x='595' y='318' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Every 10 ms (CONTROL_PERIOD). Gains, wheel_distance and max_wheel_speed are in ControlParams::DEFAULT.</text>
+</svg>

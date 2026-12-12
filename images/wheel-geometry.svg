@@ -1,0 +1,47 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 640' width='760' height='640' role='img' aria-label='Robot frame and omni wheel placement, top view'>
+<title>Robot frame and omni wheel placement, top view</title>
+<style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
+.t{fill:#1f2328}.m{fill:#59636e}
+.ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
+.brain{stroke:#0969da}.brainf{fill:#0969da}.braint{fill:#0969da}
+.ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
+.ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
+.bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
+@media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
+.box{fill:#151b23;stroke:#3d444d}
+.t{fill:#e6edf3}.m{fill:#9198a1}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+.brain{stroke:#4493f8}.brainf{fill:#4493f8}.braint{fill:#4493f8}
+.ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
+.ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
+.bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
+}</style>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
+
+<circle cx='330' cy='300' r='150' class='box' stroke-width='2'/>
+<path d='M330,300 L425,300' class='ln' marker-end='url(#ah)'/>
+<text x='382' y='324' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='middle' class='t'>x (forward)</text>
+<path d='M330,300 L330,195' class='ln' marker-end='url(#ah)'/>
+<text x='330' y='186' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='middle' class='t'>y (left)</text>
+<path d='M370,300 A40,40 0 0 0 358.3,271.7' class='ln' marker-end='url(#ah)'/>
+<text x='378' y='274' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='start' class='t'>θ</text>
+<rect x='469.0' y='264.0' width='22' height='72' rx='5' class='box ctrl' stroke-width='2' transform='rotate(0 480.0 300.0)'/>
+<path d='M526.0,330.0 L526.0,283.0' class='ctrl' stroke-width='2.5' fill='none'/><path d='M526.0,270.0 L533.0,283.0 L519.0,283.0 Z' class='ctrlf'/>
+<text x='555.0' y='292.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='start' class='t'>Motor 1  ·  index 0</text>
+<text x='555.0' y='310.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='start' class='m'>IO4 / IO5  ·  0°</text>
+<rect x='244.00000000000003' y='134.0961894323342' width='22' height='72' rx='5' class='box ctrl' stroke-width='2' transform='rotate(-120 255.00000000000003 170.0961894323342)'/>
+<path d='M257.9807621135332,115.25902085825001 L217.2775681356646,138.75902085825' class='ctrl' stroke-width='2.5' fill='none'/><path d='M206.0192378864669,145.25902085825 L213.7775681356646,132.69684303175893 L220.7775681356646,144.8211986847411 Z' class='ctrlf'/>
+<text x='202.50000000000006' y='71.16352203496814' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='middle' class='t'>Motor 2  ·  index 1</text>
+<text x='202.50000000000006' y='89.16352203496814' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>IO6 / IO7  ·  120°</text>
+<rect x='243.99999999999994' y='393.90381056766574' width='22' height='72' rx='5' class='box ctrl' stroke-width='2' transform='rotate(-240 254.99999999999994 429.90381056766574)'/>
+<path d='M206.01923788646675,454.7409791417499 L246.72243186433536,478.2409791417499' class='ctrl' stroke-width='2.5' fill='none'/><path d='M257.98076211353305,484.7409791417499 L243.22243186433536,484.30315696824096 L250.22243186433536,472.17880131525885 Z' class='ctrlf'/>
+<text x='202.4999999999999' y='512.8364779650318' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' text-anchor='middle' class='t'>Motor 3  ·  index 2</text>
+<text x='202.4999999999999' y='530.8364779650318' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>IO8 / IO9  ·  240°</text>
+<text x='380' y='596' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Positive command: the wheel pushes along its arrow. All three positive: the robot turns counter-clockwise.</text>
+<text x='380' y='616' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Motor order and spin sign are not checked on the robot yet (TODO on WHEEL_ANGLES).</text>
+</svg>

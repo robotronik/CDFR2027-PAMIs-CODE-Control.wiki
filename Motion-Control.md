@@ -47,6 +47,8 @@ or an OTA update) that pose is kept from before it, and the robot doesn't drive 
 `ControlLoop` (`src/motor_control/control_law.rs`, HAL-free) holds the PID state (the integral of the error) and its
 `ControlParams` (gains, integral limit, wheel distance, max wheel speed). Try values in the [[Simulator]] first.
 
+![Position control loop, run every 10 ms](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/control-loop.svg)
+
 1. **One PID per world axis** (x, y, theta). Theta is multiplied by `wheel_distance` so it is in mm of wheel travel,
    like x and y, and one set of gains fits all three axes.
    - P: the pose error `target - current`. Under 1 mm (`DEADZONE_MM`) it counts as zero, so the motors don't jitter while
@@ -61,6 +63,8 @@ or an OTA update) that pose is kept from before it, and the robot doesn't drive 
    This is a wheel speed in mm/s. Dividing it by `max_wheel_speed` gives the duty.
 3. **Saturate together.** If one wheel would exceed 1000, all three are scaled by the same factor, so the robot keeps
    its direction and just goes slower. Then each is rounded to an `i16`.
+
+![Robot frame and omni wheel placement, top view](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/wheel-geometry.svg)
 
 | Constant | Value | Status |
 |----------|-------|--------|

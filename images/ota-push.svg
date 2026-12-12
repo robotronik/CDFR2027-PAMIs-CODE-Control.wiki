@@ -1,0 +1,70 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 850' width='1000' height='850' role='img' aria-label='OTA push of a ControlBoard image over SPI, with the trial boot and confirmation'>
+<title>OTA push of a ControlBoard image over SPI, with the trial boot and confirmation</title>
+<style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
+.t{fill:#1f2328}.m{fill:#59636e}
+.ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
+.brain{stroke:#0969da}.brainf{fill:#0969da}.braint{fill:#0969da}
+.ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
+.ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
+.bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
+@media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
+.box{fill:#151b23;stroke:#3d444d}
+.t{fill:#e6edf3}.m{fill:#9198a1}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+.brain{stroke:#4493f8}.brainf{fill:#4493f8}.braint{fill:#4493f8}
+.ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
+.ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
+.bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
+}</style>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
+
+<rect x='120.0' y='20' width='220' height='54' rx='8' class='box brain' stroke-width='2'/>
+<text x='230' y='44' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='braint'>BrainBoard</text>
+<text x='230' y='62' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>pushImage()</text>
+<path d='M230,74 L230,790' class='ln' stroke-dasharray='3 5' stroke-width='1.2'/>
+<rect x='660.0' y='20' width='220' height='54' rx='8' class='box ctrl' stroke-width='2'/>
+<text x='770' y='44' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='ctrlt'>ControlBoard</text>
+<text x='770' y='62' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Ota, trial_boot()</text>
+<path d='M770,74 L770,790' class='ln' stroke-dasharray='3 5' stroke-width='1.2'/>
+<path d='M230,120 L770,120' class='ln' marker-end='url(#ah)'/>
+<text x='500.0' y='112' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='13' font-weight='normal' text-anchor='middle' class='t'>OtaBegin(size)</text>
+<rect x='620.0' y='134' width='300' height='48' rx='6' class='chip' />
+<text x='770' y='154' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>stop the motors,</text>
+<text x='770' y='172' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>open a transfer at position 0</text>
+<path d='M770,212 L230,212' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='500.0' y='204' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>Ack, position 0</text>
+<rect x='70' y='244' width='860' height='172' rx='8' class='zone' />
+<text x='84' y='264' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' text-anchor='start' class='m'>repeat until position = size</text>
+<path d='M230,296 L770,296' class='ln' marker-end='url(#ah)'/>
+<text x='500.0' y='288' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='13' font-weight='normal' text-anchor='middle' class='t'>OtaData(offset, 8 bytes)</text>
+<rect x='620.0' y='310' width='300' height='48' rx='6' class='chip' />
+<text x='770' y='330' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>offset = position: write the 8 bytes</text>
+<text x='770' y='348' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>(erase each 4 KB sector first)</text>
+<path d='M770,388 L230,388' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='500.0' y='380' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>Ack, position + 8</text>
+<text x='500.0' y='405' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>other offset: ignored, resend from position</text>
+<path d='M230,446 L770,446' class='ln' marker-end='url(#ah)'/>
+<text x='500.0' y='438' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='13' font-weight='normal' text-anchor='middle' class='t'>OtaEnd(crc32)</text>
+<rect x='620.0' y='460' width='300' height='48' rx='6' class='chip' />
+<text x='770' y='480' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>all bytes there, CRC matches:</text>
+<text x='770' y='498' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>select the new slot</text>
+<path d='M770,538 L230,538' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='500.0' y='530' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>Ack</text>
+<rect x='620.0' y='564' width='300' height='48' rx='6' class='chip ctrl' />
+<text x='770' y='584' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>reboots into the new image</text>
+<text x='770' y='602' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>(trial boot, restarted flag set)</text>
+<path d='M230,646 L770,646' class='ln' marker-end='url(#ah)'/>
+<text x='500.0' y='638' font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size='13' font-weight='normal' text-anchor='middle' class='t'>OtaConfirm(crc32, size)</text>
+<rect x='620.0' y='660' width='300' height='48' rx='6' class='chip' />
+<text x='770' y='680' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>runs the pushed image:</text>
+<text x='770' y='698' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='t'>mark it valid</text>
+<path d='M770,738 L230,738' class='ln' stroke-dasharray='6 4' marker-end='url(#ah)'/>
+<text x='500.0' y='730' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>Ack</text>
+<text x='500' y='818' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Reboots again before OtaConfirm: the old image comes back, and OtaConfirm answers BadArgument.</text>
+<text x='500' y='836' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Each reply arrives one exchange later (see the SPI exchange figure).</text>
+</svg>

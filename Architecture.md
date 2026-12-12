@@ -22,23 +22,7 @@ Every task gets its pins and peripherals moved in when it's spawned. Nothing els
 the borrow checker enforces. There are no global mutable variables. Tasks talk only through
 `embassy_sync` channels, which are declared as statics in `main.rs` and passed in as endpoints:
 
-```mermaid
-flowchart LR
-    subgraph core0 ["Core 0"]
-        brain_comm[BrainComm]
-        battery[Battery]
-        servo[ServoControl]
-        debug["DebugMotionCommands<br/>(only with DEBUG_MOTION_COMMANDS)"]
-    end
-    subgraph core1 ["Core 1"]
-        motor[MotorControl]
-    end
-    brain_comm -->|"MOTION_COMMANDS<br/>Channel, 4"| motor
-    debug -.->|MOTION_COMMANDS| motor
-    motor -->|"ROBOT_POSE<br/>Watch, latest pose"| brain_comm
-    battery -->|"BATTERY_LOW<br/>Watch, bool"| brain_comm
-    brain_comm -->|"SERVO_COMMANDS<br/>Channel, 4"| servo
-```
+![ControlBoard tasks per core and the channels between them](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/control-tasks.svg)
 
 - A **Channel** is a queue: every command is delivered once, in order. It has a fixed depth (4). If it's full,
   BrainComm drops the command and replies `QueueFull`.

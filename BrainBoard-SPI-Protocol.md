@@ -57,6 +57,8 @@ SPI is full-duplex and the reply is loaded before the Brain clocks, so the statu
 arrives in transaction N+1. To get it immediately, follow with a `Nop`. The first reply after
 boot has status `Ack` and seq `0`.
 
+![SPI exchange: the reply runs one exchange behind](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/spi-exchange.svg)
+
 | Status | Name            | Meaning                                         |
 |--------|-----------------|-------------------------------------------------|
 | `0x00` | `Ack`           | command accepted and queued                     |
@@ -108,6 +110,8 @@ Any non-OTA command ends the transfer and pose replies come back.
 
 **Trial boot.** The new image gets one boot. If the Control reboots again before an `OtaConfirm` matching its
 image, it rolls back to the previous slot. A flash error during any step answers `BadArgument`.
+
+![OTA push sequence with trial boot and confirmation](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/ota-push.svg)
 
 The Brain side is `pushImage` in the BrainBoard repo (`components/controlLink/src/otaPush.cpp`). How the Brain drives
 this link is on its [ControlLink page](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki/ControlLink).

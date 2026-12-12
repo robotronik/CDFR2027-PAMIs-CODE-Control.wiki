@@ -8,7 +8,7 @@ moves 4 servos and watches the battery. It doesn't plan anything: the **BrainBoa
 (go to a pose, stop, set a servo) and gets the robot's position back in every reply. The Brain firmware has its own
 [wiki](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/wiki).
 
-![PAMI system overview: BrainBoard and ControlBoard, their sensors, actuators and links](images/system-overview.svg)
+![PAMI system overview: BrainBoard and ControlBoard, their sensors, actuators and links](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/system-overview.svg)
 
 ## Pages
 

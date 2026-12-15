@@ -37,7 +37,7 @@
 <rect x='600' y='40' width='220' height='84' rx='8' class='box ctrl' />
 <text x='710.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Wheel projection</text>
 <text x='710.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>rotate by the heading,</text>
-<text x='710.0' y='105' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>3 wheels at 0°, 120°, 240°</text>
+<text x='710.0' y='105' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>3 wheels at −60°, 60°, 180°</text>
 <rect x='880' y='40' width='130' height='84' rx='8' class='box ctrl' />
 <text x='945.0' y='66' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' text-anchor='middle' class='t'>Limit</text>
 <text x='945.0' y='88' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>largest ≤ 100 %,</text>

@@ -69,11 +69,19 @@ values (see the register table in [Motion Control](https://github.com/robotronik
 
 ## 5. Robot constants
 
-In `ControlParams::DEFAULT` (`control_law.rs`), both are estimates for now:
+In `ControlParams::DEFAULT` (`control_law.rs`):
 
-- `wheel_distance` (80 mm): robot centre to the wheel's contact point, with a ruler.
-- `max_wheel_speed` (1822 mm/s, computed for a JGA25-370 at 600 rpm on 58 mm wheels): the wheel's surface speed at
+- `wheel_distance` (67.25 mm): robot centre to the wheel's contact point, with a ruler.
+- `max_wheel_speed` (1085 mm/s, computed for 280 rpm at 6 V on a 7.4 V battery and 60 mm wheels): the wheel's surface speed at
   full duty. Measure the wheel's rpm at full speed (tachometer, or a phone video): speed = rpm × π × diameter / 60.
+
+In `Robot::default()` (`sim/src/plant.rs`), for the [[Simulator]]:
+
+- `breakaway_duty`: the lowest duty that starts a stopped wheel, on each wheel.
+- `resistance_ohm`: a multimeter across the motor's two wires, motor unplugged from the board.
+- `mass_kg`: the robot on a scale, battery included.
+
+Then run the sweep (`cd sim && cargo run --release -- sweep`) and update the gains if a set is clearly better.
 
 ## 6. Tuning on the table
 
@@ -81,12 +89,12 @@ Back on the table, `DEBUG_MOTION_COMMANDS = true`, with several poses in `pose_l
 the slowest move. Poses are relative to where the robot booted (x forward, y left), since nobody sends `SetPose`.
 Start with short moves (50 mm, 0.3 rad).
 
-The gains (`kp` 20, `ki` 30, `kd` 2) were tuned in the [[Simulator]] against a guessed motor model. Try changes there
+The gains (`kp` 22, `ki` 60, `kd` 3.5) were tuned in the [[Simulator]] on estimated robots. Try changes there
 first. On the robot:
 
 - It overshoots and oscillates: lower `kp` or raise `kd`.
 - It stops a few mm short: raise `ki` (it only acts within 50 mm of the target).
-- It jitters while holding: raise `DEADZONE_MM` (1 mm).
+- It buzzes or shakes while holding: lower `kd` (to about 3), then raise `DEADZONE_MM` (1 mm).
 
 ## 7. With the Brain
 

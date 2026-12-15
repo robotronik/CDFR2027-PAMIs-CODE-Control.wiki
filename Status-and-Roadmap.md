@@ -16,7 +16,7 @@ on the robot.
 ## Written, not run on the board yet
 
 - **Motor control law**: PID per axis plus projection onto the 3 omni wheels (see [[Motion Control|Motion-Control]]).
-  Its tests run on the PC (`tests/host/`), and the [[Simulator]] runs it against a motor model.
+  Its tests run on the PC (`tests/host/`), and the [[Simulator]] runs it against a model of the robot.
 
 - **OTOS self-test and status check** at cold boot, and the 5 ms timeout on every OTOS I2C call.
 
@@ -34,9 +34,9 @@ on the robot.
 
 The steps, in order, are on [[Bench Bring-up|Bench-Bring-up]].
 
-- Control law: `wheel_distance` (center to wheel, 80 mm for now) and `max_wheel_speed` (1822 mm/s, computed), motor order and spin sign in
+- Control law: `max_wheel_speed` (1085 mm/s, computed), motor order and spin sign in
   `WHEEL_ANGLES`, then the gains `kp` / `ki` / `kd` and `integral_limit` in `ControlParams::DEFAULT`. Measure the
-  motors (max speed, time constant, deadband) to make the [[Simulator]] match the robot.
+  robot (top speed, breakaway duty, winding resistance, mass) to make the [[Simulator]] match it.
 - OTOS linear and angular scale (registers `0x04` / `0x05`), and the mounting offset if the sensor isn't centered.
 - Servo pulse range per servo model (`PULSE_MIN_US` / `PULSE_MAX_US`, currently 500-2500 µs).
 - Battery reading against a multimeter (divider tolerance).

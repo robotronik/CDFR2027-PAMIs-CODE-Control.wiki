@@ -59,8 +59,9 @@ before plugging it in, since pin 6 carries the battery voltage.
 
 ## Notes per subsystem
 
-- **Motors**: DRV8871 H-bridges driven sign-magnitude. Forward is PWM on IN1 with IN2 low, backward is PWM on IN2
-  with IN1 low, both low lets the motor coast, both high brakes. 20 kHz PWM, period 1000 counts, all three motors on the
+- **Motors**: JGA25-370, 280 rpm at 6 V, on 60 mm omni wheels. DRV8871 H-bridges in drive/brake PWM: forward keeps IN1
+  high with the PWM on IN2, backward keeps IN2 high with the PWM on IN1, so the motor brakes between pulses. Coasting
+  between pulses would leave almost no torque at low duty. Both low coasts, both high brakes. 20 kHz PWM, period 1000 counts, all three motors on the
   same MCPWM timer so they switch in phase.
 - **Brain link**: SPI mode 0, the PAMI is the slave. CS has the internal **pull-up** turned on, so an unplugged cable reads
   as idle instead of noise. The handshake pin is a PAMI output (see [[BrainBoard SPI Protocol|BrainBoard-SPI-Protocol]]).

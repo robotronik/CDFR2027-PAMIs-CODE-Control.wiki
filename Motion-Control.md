@@ -68,10 +68,10 @@ or an OTA update) that pose is kept from before it, and the robot doesn't drive 
 
 | Constant | Value | Status |
 |----------|-------|--------|
-| `kp`, `ki`, `kd` (`ControlParams::DEFAULT`) | 20, 30, 2 (wheel mm/s per mm, per mm.s, per mm/s) | tuned in the simulator against a guessed motor model, tune on the robot |
-| `integral_limit` | 10 mm.s | same |
-| `wheel_distance` | 80 mm | placeholder, measure center to wheel contact |
-| `max_wheel_speed` | 1822 mm/s | computed (JGA25-370 at 600 rpm, 58 mm wheels), measure it |
+| `kp`, `ki`, `kd` (`ControlParams::DEFAULT`) | 22, 60, 3.5 (wheel mm/s per mm, per mm.s, per mm/s) | tuned in the simulator on robots with estimated values, tune on the robot |
+| `integral_limit` | 2.5 mm.s | same |
+| `wheel_distance` | 67.25 mm | measured, center to wheel contact |
+| `max_wheel_speed` | 1085 mm/s | computed (280 rpm at 6 V, 7.4 V battery, 60 mm wheels), measure it |
 | `INTEGRAL_ZONE_MM`, `DEADZONE_MM` | 50 mm, 1 mm | check on the robot |
 | `WHEEL_ANGLES` | 0, 2π/3, 4π/3 | check motor order and spin sign on the robot |
 

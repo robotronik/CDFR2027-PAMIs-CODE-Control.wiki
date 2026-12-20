@@ -9,18 +9,30 @@ As of December 2026.
 - **OTOS** self-test, calibration and mounting offset at cold boot: under 0.02°/s of heading drift when the robot stays still.
 - **`DEBUG_MOTION_COMMANDS`**.
 
+## Tested over SPI (2026-12-20)
+
+Control board alone (no OTOS, motors, servos or battery), with an Analog Discovery 3 playing the Brain at 1 MHz.
+
+On the real firmware:
+
+- Every opcode and status code, CRC, seq, handshake, and the 500 ms silence stop.
+- OTA: two full pushes (58,560 frames, no errors), reboot, `OtaConfirm`, and rollback when it isn't confirmed.
+
+On a temporary build with a **simulated** OTOS, because the real firmware doesn't act on motion commands without one:
+
+- `TargetPose`, `Stop` and `SetPose` set the right target, and the motor pins get the commanded duty.
+- `SetServo` gives the right pulse on the right pin.
+
+`cargo hil` passes too, except the two OTOS tests that need the sensor.
+
 ## Tested on the board before the December refactor
 
-- SPI link to the Brain: 16-byte frames, CRC, every status code, flags, handshake, 500 ms silence stop.
-- Panic motor stop, warm restart after a panic.
-- Servo PWM output, battery monitor.
+- SPI link to the Brain, warm restart after a panic, battery monitor.
 
-Run `cargo hil` to check them again.
+## Still to run on the hardware
 
-## Written, not run on the board yet
-
-- **SetPose** (`0x08`): writing the start pose into the OTOS. Its HIL tests (decoding, `encode_pose` round trip, a
-  write read back from the sensor) compile but haven't run on the board.
+- **SetPose** (`0x08`) with a real OTOS: the write read back from the sensor (`cargo hil --test otos`).
+- **The current firmware with the real Brain board**: the 2026-12-20 tests used the Analog Discovery instead.
 
 ## Stub or missing
 

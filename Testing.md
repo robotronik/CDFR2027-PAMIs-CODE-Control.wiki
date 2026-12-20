@@ -56,9 +56,10 @@ Each test has a one-line comment above it saying what it checks and what result 
 
 ## Not covered by tests
 
-The 500 ms watchdog, the warm restart (embedded-test can't follow a reboot, so it was checked by hand once on the
+The 500 ms watchdog (checked by hand over SPI on 2026-12-20), the warm restart (embedded-test can't follow a reboot, so it was checked by hand once on the
 serial monitor), the battery mV conversion, and the motor loop itself (the control law maths is tested, the task around it isn't).
-For OTA: the reboot after END and a push from a real Brain (the Brain's host tests run against a simulated Control).
+For OTA: the reboot after END (a full push, reboot and rollback were checked by hand on 2026-12-20, with an Analog
+Discovery 3 as the Brain) and a push from a real Brain (its host tests run against a simulated Control).
 
 ## CI
 

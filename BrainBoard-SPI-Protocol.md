@@ -18,6 +18,9 @@ The PAMI drives the handshake pin **high** when it has armed a transfer with a f
 and **low** as soon as that transfer completes. The Brain must only start a transaction while the
 pin is high.
 
+Wait for the **rising edge**, don't just read the level: software lowers the pin, up to about 100 µs after
+the transfer (longer if Core 0 is busy). A frame sent in that time can be lost or corrupted.
+
 ## Silence timeout
 
 If the handshake pin stays high for more than **500 ms** without a valid frame (good magic and CRC) from the Brain,
@@ -75,7 +78,7 @@ Mask the flags off (`status & 0x1F`) before reading the status code.
 | Bit | Mask   | Flag               | Meaning                                                                 |
 |-----|--------|--------------------|-------------------------------------------------------------------------|
 | 5   | `0x20` | restarted          | the PAMI rebooted after a crash, an OTA update or a rollback. Set until the first frame with a valid magic and CRC. Resend the current target. |
-| 6   | `0x40` | odometry not ready | the OTOS hasn't produced a pose yet, `pose` is 0. Nothing moves, and motion commands get `QueueFull` once 4 are waiting. |
+| 6   | `0x40` | odometry not ready | the OTOS hasn't produced a pose yet, `pose` is 0. Nothing moves, and motion commands get `QueueFull` once 4 are waiting (so does `OtaBegin`). Until then an `Ack` only means queued. |
 | 7   | `0x80` | battery low        | battery below 7.0 V (2S LiPo at 3.5 V per cell). Clears above 7.2 V.    |
 
 After a crash the PAMI cuts its motors and reboots (no OTOS calibration, so it is quick). The OTOS keeps tracking
